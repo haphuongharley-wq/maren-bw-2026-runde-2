@@ -10,8 +10,8 @@ Outputs (next to this script):
 
 Kajabi lessons from round 1, built in here:
 - Buttons broke in Kajabi. A button is now ONE <a> inside a centred <p>, every style inline on the <a>:
-  light gold fill, navy 2px border, navy text. If Kajabi drops the fill, it is still a readable outline
-  button (never white text on white).
+  full width (max 440px), warm gold fill, navy border with a thicker bottom edge, navy 20px bold text.
+  If Kajabi drops the fill, it is still a readable outline button (never white text on white).
 - No hidden preheader in the snippet (Kajabi shows it as a paragraph); the preview text goes in Kajabi's own field.
 - Backgrounds as longhand background-color, never the background shorthand; no bgcolor without it.
 Paragraph, list, quote and signature styles are shared with round 1 (emails/webinar-invite-15-11/build-emails.py).
@@ -135,11 +135,11 @@ def render_block(block, n):
     if kind == "banner":
         return (f'<p style="margin:0 0 26px;"><img src="{block[1]}" width="552" alt="{html.escape(block[2])}" '
                 f'style="display:block;width:100%;max-width:552px;height:auto;border:0;border-radius:14px;"></p>')
-    if kind == "btn":  # one <a>, all styles inline; degrades to an outline button if the fill is stripped
-        return (f'<p style="margin:16px 0 30px;text-align:center;">'
-                f'<a href="{block[2]}" target="_blank" style="display:inline-block;background-color:#f6efe1;border:2px solid {NAVY};'
-                f'border-radius:999px;padding:15px 30px;font-family:{SANS};font-size:18px;font-weight:bold;line-height:1.3;'
-                f'color:{NAVY};text-decoration:none;">{inv.inline(block[1])}&nbsp;&rarr;</a></p>')
+    if kind == "btn":  # one <a>, all styles inline; if Kajabi drops the fill it is still a readable navy outline button
+        return (f'<p style="margin:20px 0 32px;text-align:center;">'
+                f'<a href="{block[2]}" target="_blank" style="display:block;max-width:440px;margin:0 auto;background-color:#e2c983;'
+                f'border:2px solid {NAVY};border-bottom-width:5px;border-radius:14px;padding:18px 24px;font-family:{SANS};font-size:20px;'
+                f'font-weight:bold;line-height:1.3;text-align:center;color:{NAVY};text-decoration:none;">{inv.inline(block[1])}&nbsp;&rarr;</a></p>')
     return _render_block(block, n)
 
 

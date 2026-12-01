@@ -4,7 +4,7 @@ Round 2 of Det lille pusterommet's Christmas campaign: the live session «Lunsjp
 
 | Path | What | Built by |
 |---|---|---|
-| `index.html`, `kjoreplan.html`, `slides.html`, `sider.html`, `eposter.html` | Review site: run script, slides with notes, page copy, e-mail copy | `build.py` |
+| `index.html`, `kjoreplan.html`, `slides.html`, `sider.html`, `sms.html` | Review site: run script, slides with notes, page previews, SMS | `build.py` |
 | `kajabi/registrering.html`, `kajabi/takk.html`, `kajabi/video.html` | Kajabi Custom Code for /julevideo, /julevideo-takk, /julevideo-se | by hand (registrering) and `kajabi/make-takk-video.py` (takk, video) |
 | `pages/` | Previews of the Kajabi pages with a state bar (`?state=`) | `build.py` |
 | `emails/` | E-mail previews, `emails/kajabi/` paste snippets and paste helper, banners, .ics | `emails/build-emails.py`, `emails/make-banners.py` |

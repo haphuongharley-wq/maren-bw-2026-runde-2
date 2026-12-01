@@ -69,7 +69,7 @@ hr{border:0;border-top:1px solid var(--sand);margin:2em 0}
 """
 FONTS = ('<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?'
          'family=Cormorant+Garamond:wght@600&family=Inter:wght@400;600&display=swap" rel="stylesheet">')
-NAV = [("index", "Oversikt"), ("kjoreplan", "Kjøreplan"), ("slides", "Slides"), ("sider", "Sider"), ("eposter", "E-poster og SMS")]
+NAV = [("index", "Oversikt"), ("kjoreplan", "Kjøreplan"), ("slides", "Slides"), ("sider", "Sider"), ("emails/index", "E-poster"), ("sms", "SMS")]
 
 
 def page(slug, title, head, body):
@@ -108,28 +108,24 @@ end tell'''], check=True)
     return len(files)
 
 
-# Copy documents (run script, page copy, e-mails). Python-Markdown wants a blank line before a list and
+# Text documents: the run script and the SMS. Python-Markdown wants a blank line before a list and
 # 4-space indents for nested items; the copy uses GitHub style.
-DOCS = [
-    ("kjoreplan", "01-lunsjpause-kjoreplan-no.md", "Kjøreplan · Lunsjpause med Maren",
-     "Onsdag 9. desember kl. 12.00 til 12.45."),
-    ("sider", "02-sider-no.md", "Sider · Lunsjpause med Maren",
-     "Tekst og tilstander for påmelding, takk-side og video- og tilbudsside. Se sidene: <a href=\"pages/registrering.html\">påmelding</a>, <a href=\"pages/takk.html\">takk-side</a>, <a href=\"pages/video.html\">video og tilbud</a>."),
-    ("eposter", "03-eposter-no.md", "E-poster og SMS · Lunsjpause med Maren",
-     "Invitasjoner, påminnelser, salg etter lunsjpausen og SMS."),
-]
-n = 0
-for slug, fname, title, intro in DOCS:
-    src = (SCRIPT_MD.parent / fname).read_text(encoding="utf-8")
+def doc(slug, src, title, intro, toc=True):
     src = re.sub(r"(?m)^ {2,3}- ", "    - ", src)
     src = re.sub(r"(?m)^((?![ \t]*(?:[-*]|\d+\.) )[^\n|#>].*)\n([ \t]*(?:-|\d+\.) )", r"\1\n\n\2", src)
-    md = markdown.Markdown(extensions=["tables", "sane_lists", "toc"], extension_configs={"toc": {"toc_depth": "2-3" if slug == "eposter" else "2-2"}})
+    md = markdown.Markdown(extensions=["tables", "sane_lists", "toc"], extension_configs={"toc": {"toc_depth": "2-2"}})
     body, k = mark(md.convert(src))
-    n += k
-    (HERE / f"{slug}.html").write_text(page(slug, title,
-        f"<p>{intro} <mark>Gult</mark> betyr at Maren må bekrefte eller velge noe ({k} steder).</p>",
-        f'<div class="lay"><nav class="toc" aria-label="Innhold"><b>Innhold</b>{md.toc}</nav><article>{body}</article></div>'),
-        encoding="utf-8")
+    lay = (f'<div class="lay"><nav class="toc" aria-label="Innhold"><b>Innhold</b>{md.toc}</nav><article>{body}</article></div>' if toc
+           else f'<div class="wrap"><article>{body}</article></div>')
+    (HERE / f"{slug}.html").write_text(page(slug, title, f"<p>{intro}</p>", lay), encoding="utf-8")
+    return k
+
+
+n = doc("kjoreplan", SCRIPT_MD.read_text(encoding="utf-8"), "Kjøreplan · Lunsjpause med Maren",
+        "Onsdag 9. desember kl. 12.00 til 12.45. <mark>Gult</mark> betyr at Maren må bekrefte eller velge noe.")
+emails_md = (SCRIPT_MD.parent / "03-eposter-no.md").read_text(encoding="utf-8")
+n += doc("sms", emails_md[emails_md.index("## 4. SMS"):].replace("## 4. SMS", "", 1), "SMS · Lunsjpause med Maren",
+         "Fire SMS, bare til påmeldte som har krysset av for SMS: tre før lunsjpausen og én etter.", toc=False)
 
 # Slides with speaker notes
 shutil.copy(DECK, HERE / DECK.name)
@@ -176,14 +172,35 @@ for name, (title, states) in PAGES.items():
         "<script>document.documentElement.setAttribute('data-state',document.querySelector('.bw').getAttribute('data-state'));</script>"
         '<script src="review-bar.js"></script></body></html>', encoding="utf-8")
 
+# Page previews in one place: a tab per page, the page itself in a frame (its own bar switches the state)
+tabs = "".join(f'<button type="button" class="pv-t" data-src="pages/{name}.html" aria-pressed="{str(i == 0).lower()}">{title.split(" · ")[0]}</button>'
+               for i, (name, (title, _)) in enumerate(PAGES.items()))
+(HERE / "sider.html").write_text(page("sider", "Sider · Lunsjpause med Maren",
+    "<p>Hele sidene slik de blir på Kajabi. Velg side under, og bytt tilstand (før live, under live, etter live, stengt) i den mørke linja øverst i rammen.</p>",
+    f'''<div class="wrap"><div class="pv-bar">{tabs}<span class="pv-sp"></span>
+<button type="button" class="pv-v" data-w="" aria-pressed="true">Desktop</button><button type="button" class="pv-v" data-w="390px" aria-pressed="false">Mobil</button>
+<a class="pv-open" id="pv-open" href="pages/registrering.html" target="_blank" rel="noopener">Åpne i egen fane</a></div>
+<iframe id="pv" src="pages/registrering.html" title="Forhåndsvisning av siden" onload="fit()"></iframe></div>
+<style>.pv-bar{{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 16px}}.pv-sp{{flex:1}}
+.pv-t,.pv-v{{min-height:44px;padding:0 18px;border:1px solid var(--sand);border-radius:999px;background:#fff;color:var(--navy);font:600 .95rem Inter,sans-serif;cursor:pointer}}
+.pv-t[aria-pressed=true],.pv-v[aria-pressed=true]{{background:var(--navy);border-color:var(--navy);color:#fff}}.pv-open{{display:inline-flex;align-items:center;min-height:44px;padding:0 8px}}
+#pv{{display:block;width:100%;margin:0 auto;border:1px solid var(--sand);border-radius:12px;background:#fff;min-height:900px}}</style>
+<script>
+var f=document.getElementById('pv');
+function fit(){{try{{f.style.height=(f.contentDocument.documentElement.scrollHeight+4)+'px'}}catch(e){{}}}}
+document.querySelectorAll('.pv-t').forEach(function(b){{b.onclick=function(){{document.querySelectorAll('.pv-t').forEach(function(x){{x.setAttribute('aria-pressed',x===b)}});f.src=b.dataset.src;document.getElementById('pv-open').href=b.dataset.src;}};}});
+document.querySelectorAll('.pv-v').forEach(function(b){{b.onclick=function(){{document.querySelectorAll('.pv-v').forEach(function(x){{x.setAttribute('aria-pressed',x===b)}});f.style.width=b.dataset.w||'100%';f.style.maxWidth=b.dataset.w||'';setTimeout(fit,300);}};}});
+window.addEventListener('resize',fit);
+</script>'''), encoding="utf-8")
+
 # Overview
 (HERE / "index.html").write_text(page("index", "Lunsjpause med Maren",
     "<p>Direktesending onsdag 9. desember kl. 12.00 til 12.45. Her ligger kjøreplanen, slidene, sidene og e-postene til godkjenning.</p>",
     '<div class="wrap"><div class="cards">'
     '<a class="card" href="kjoreplan.html"><h2>Kjøreplan</h2><p>Stikkord minutt for minutt, frø om kurset, forberedte svar og teamets oppgaver.</p></a>'
     f'<a class="card" href="slides.html"><h2>Slides</h2><p>{count} slides med talenotater, og PowerPoint-filen til nedlasting.</p></a>'
-    '<a class="card" href="sider.html"><h2>Sider</h2><p>Påmelding, takk-side og video- og tilbudsside, med nytt festlig juletema.</p></a>'
-    '<a class="card" href="eposter.html"><h2>E-poster og SMS</h2><p>8 invitasjoner, 6 påminnelser, 6 salgs-e-poster og 4 SMS.</p></a>'
-    '<a class="card" href="emails/index.html"><h2>E-poster i HTML</h2><p>Slik e-postene ser ut, og Kajabi-utgaven til å lime inn (emails/kajabi/).</p></a>'
+    '<a class="card" href="sider.html"><h2>Sider</h2><p>Påmelding, takk-side og video- og tilbudsside, hele sidene i alle tilstander.</p></a>'
+    '<a class="card" href="emails/index.html"><h2>E-poster</h2><p>8 invitasjoner, 6 påminnelser og 6 salgs-e-poster slik de ser ut, og Kajabi-utgaven til å lime inn.</p></a>'
+    '<a class="card" href="sms.html"><h2>SMS</h2><p>Fire SMS til påmeldte: tre før lunsjpausen og én etter.</p></a>'
     '</div></div>'), encoding="utf-8")
 print("ok", n, "markers in docs,", count, "slides,", marks, "markers in notes")
