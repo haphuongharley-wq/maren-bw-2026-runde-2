@@ -69,7 +69,7 @@ hr{border:0;border-top:1px solid var(--sand);margin:2em 0}
 """
 FONTS = ('<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?'
          'family=Cormorant+Garamond:wght@600&family=Inter:wght@400;600&display=swap" rel="stylesheet">')
-NAV = [("index", "Oversikt"), ("kjoreplan", "Kjøreplan"), ("slides", "Slides")]
+NAV = [("index", "Oversikt"), ("kjoreplan", "Kjøreplan"), ("slides", "Slides"), ("sider", "Sider"), ("eposter", "E-poster og SMS")]
 
 
 def page(slug, title, head, body):
@@ -108,18 +108,28 @@ end tell'''], check=True)
     return len(files)
 
 
-# Run script
-# Python-Markdown wants a blank line before a list and 4-space indents for nested items; the copy uses GitHub style.
-src = SCRIPT_MD.read_text(encoding="utf-8")
-src = re.sub(r"(?m)^ {2,3}- ", "    - ", src)
-src = re.sub(r"(?m)^((?![ \t]*(?:[-*]|\d+\.) )[^\n|#>].*)\n([ \t]*(?:-|\d+\.) )", r"\1\n\n\2", src)
-md = markdown.Markdown(extensions=["tables", "sane_lists", "toc"], extension_configs={"toc": {"toc_depth": "2-2"}})
-body = md.convert(src)
-body, n = mark(body)
-(HERE / "kjoreplan.html").write_text(page("kjoreplan", "Kjøreplan · Lunsjpause med Maren",
-    f"<p>Onsdag 9. desember kl. 12.00 til 12.45. <mark>Gult</mark> betyr at Maren må bekrefte eller velge noe ({n} steder).</p>",
-    f'<div class="lay"><nav class="toc" aria-label="Innhold"><b>Innhold</b>{md.toc}</nav><article>{body}</article></div>'),
-    encoding="utf-8")
+# Copy documents (run script, page copy, e-mails). Python-Markdown wants a blank line before a list and
+# 4-space indents for nested items; the copy uses GitHub style.
+DOCS = [
+    ("kjoreplan", "01-lunsjpause-kjoreplan-no.md", "Kjøreplan · Lunsjpause med Maren",
+     "Onsdag 9. desember kl. 12.00 til 12.45."),
+    ("sider", "02-sider-no.md", "Sider · Lunsjpause med Maren",
+     "Tekst og tilstander for påmelding, takk-side og video- og tilbudsside. <a href=\"pages/registrering.html\">Se påmeldingssiden med nytt tema</a>."),
+    ("eposter", "03-eposter-no.md", "E-poster og SMS · Lunsjpause med Maren",
+     "Invitasjoner, påminnelser, salg etter lunsjpausen og SMS."),
+]
+n = 0
+for slug, fname, title, intro in DOCS:
+    src = (SCRIPT_MD.parent / fname).read_text(encoding="utf-8")
+    src = re.sub(r"(?m)^ {2,3}- ", "    - ", src)
+    src = re.sub(r"(?m)^((?![ \t]*(?:[-*]|\d+\.) )[^\n|#>].*)\n([ \t]*(?:-|\d+\.) )", r"\1\n\n\2", src)
+    md = markdown.Markdown(extensions=["tables", "sane_lists", "toc"], extension_configs={"toc": {"toc_depth": "2-3" if slug == "eposter" else "2-2"}})
+    body, k = mark(md.convert(src))
+    n += k
+    (HERE / f"{slug}.html").write_text(page(slug, title,
+        f"<p>{intro} <mark>Gult</mark> betyr at Maren må bekrefte eller velge noe ({k} steder).</p>",
+        f'<div class="lay"><nav class="toc" aria-label="Innhold"><b>Innhold</b>{md.toc}</nav><article>{body}</article></div>'),
+        encoding="utf-8")
 
 # Slides with speaker notes
 shutil.copy(DECK, HERE / DECK.name)
@@ -136,11 +146,39 @@ for i, s in enumerate(Presentation(DECK).slides, 1):
     f'<p><a class="btn" href="{DECK.name}" download>Last ned PowerPoint</a></p>',
     f'<div class="wrap">{"".join(items)}</div>'), encoding="utf-8")
 
+# Kajabi page previews: kajabi/<name>.html is copied unchanged into pages/<name>.html, plus a mock form
+# (the snippet's <template data-preview-form>) and the state bar (pages/review-bar.js).
+PAGES = {
+    "registrering": ("Påmelding · Lunsjpause med Maren",
+                     "pameldning:Før live (til 9. des 11.59)|live:Under live (12.00 til 12.45)|etter:Etter live (til 10. des)|closed:Stengt (fra 11. des)"),
+}
+MOCK_FORMS = """<script>/* preview only: render each empty form placeholder's field spec and route submits to the next preview */
+document.querySelectorAll('.bw [data-kajabi-form]').forEach(function(ph){
+  var t=ph.querySelector('template[data-preview-form]');if(!t||ph.querySelector('form'))return;
+  ph.appendChild(t.content.cloneNode(true));
+  var next=JSON.parse(t.getAttribute('data-next')||'{}');
+  ph.querySelector('form').addEventListener('submit',function(e){e.preventDefault();var s=ph.closest('.bw').getAttribute('data-state');if(next[s])location.href=next[s];});
+});
+</script>
+"""
+bar_css = (HERE / "pages/_bar.css").read_text(encoding="utf-8")
+for name, (title, states) in PAGES.items():
+    snippet = (HERE / "kajabi" / f"{name}.html").read_text(encoding="utf-8").strip()
+    i = snippet.rfind("<script>")
+    (HERE / "pages" / f"{name}.html").write_text(
+        f'<!doctype html><html lang="no"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">'
+        f'<meta name="robots" content="noindex"><title>{title} · til godkjenning</title><style>body{{margin:0}}{bar_css}</style></head>'
+        f'<body data-states="{states}">{snippet[:i]}{MOCK_FORMS}{snippet[i:]}'
+        "<script>document.documentElement.setAttribute('data-state',document.querySelector('.bw').getAttribute('data-state'));</script>"
+        '<script src="review-bar.js"></script></body></html>', encoding="utf-8")
+
 # Overview
 (HERE / "index.html").write_text(page("index", "Lunsjpause med Maren",
-    "<p>Direktesending onsdag 9. desember kl. 12.00 til 12.45. Her ligger kjøreplanen og slidene til godkjenning.</p>",
+    "<p>Direktesending onsdag 9. desember kl. 12.00 til 12.45. Her ligger kjøreplanen, slidene, sidene og e-postene til godkjenning.</p>",
     '<div class="wrap"><div class="cards">'
     '<a class="card" href="kjoreplan.html"><h2>Kjøreplan</h2><p>Stikkord minutt for minutt, frø om kurset, forberedte svar og teamets oppgaver.</p></a>'
     f'<a class="card" href="slides.html"><h2>Slides</h2><p>{count} slides med talenotater, og PowerPoint-filen til nedlasting.</p></a>'
+    '<a class="card" href="sider.html"><h2>Sider</h2><p>Påmelding, takk-side og video- og tilbudsside, med nytt festlig juletema.</p></a>'
+    '<a class="card" href="eposter.html"><h2>E-poster og SMS</h2><p>8 invitasjoner, 6 påminnelser, 6 salgs-e-poster og 4 SMS.</p></a>'
     '</div></div>'), encoding="utf-8")
-print("ok", n, "markers in script,", count, "slides,", marks, "markers in notes")
+print("ok", n, "markers in docs,", count, "slides,", marks, "markers in notes")

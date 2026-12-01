@@ -1,0 +1,5 @@
+.rv-bar{position:sticky;top:0;z-index:100;display:flex;gap:6px;align-items:center;padding:8px 12px;background:#111a2b;color:#c3cde0;font:500 .8rem/1.2 Inter,system-ui,-apple-system,sans-serif;overflow-x:auto;white-space:nowrap;scrollbar-width:none}
+.rv-bar b{color:#fff;margin-right:4px}
+.rv-bar a{flex:none;display:inline-flex;align-items:center;min-height:36px;padding:4px 12px;border-radius:999px;color:#e6ebf4;text-decoration:none;border:1px solid rgba(255,255,255,.18)}
+.rv-bar a.on{background:var(--gold-d);border-color:var(--gold-d);color:#fff}
+.rv-bar .home{margin-left:auto;position:sticky;right:0;background:#111a2b;box-shadow:-28px 0 18px -6px #111a2b}
