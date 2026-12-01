@@ -1,0 +1,361 @@
+<!doctype html><html lang="no"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><title>Takk for påmeldingen · Lunsjpause med Maren · til godkjenning</title><style>body{margin:0}.rv-bar{position:sticky;top:0;z-index:100;display:flex;gap:6px;align-items:center;padding:8px 12px;background:#111a2b;color:#c3cde0;font:500 .8rem/1.2 Inter,system-ui,-apple-system,sans-serif;overflow-x:auto;white-space:nowrap;scrollbar-width:none}
+.rv-bar b{color:#fff;margin-right:4px}
+.rv-bar a{flex:none;display:inline-flex;align-items:center;min-height:36px;padding:4px 12px;border-radius:999px;color:#e6ebf4;text-decoration:none;border:1px solid rgba(255,255,255,.18)}
+.rv-bar a.on{background:var(--gold-d);border-color:var(--gold-d);color:#fff}
+.rv-bar .home{margin-left:auto;position:sticky;right:0;background:#111a2b;box-shadow:-28px 0 18px -6px #111a2b}
+</style></head><body data-states="prelive:Før live|live:Under live|etter:Etter live (til 10. des)|closed:Stengt (fra 11. des)"><!--
+  Det lille pusterommet · Lunsjpause med Maren (runde 2) · TAKK-SIDE /julevideo-takk (redirect target of the form «BW26 R2 Live»)
+  Paste this whole block into ONE Kajabi "Custom Code" section (full width, top/bottom padding 0).
+  All CSS is scoped under .bw. All times are Oslo time (Europe/Oslo). No forms on this page.
+
+  STATES (switch by themselves, Oslo time):
+    prelive  until Wed 9 Dec 11:59     live  12:00 to 12:44 («Bli med nå»)
+    etter    12:45 to Thu 10 Dec 23:59 (links to the recording on the video page)     closed  from Fri 11 Dec
+  CONFIG at the top of the <script>: the live link (fill in when the meeting exists) and the video page URL.
+  Preview with ?state=prelive|live|etter|closed
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* ---- base (same in all four snippets) ---- */
+.bw{--navy:#274472;--navy-d:#1a2f52;--deep:#142340;--deep-2:#1c2f52;--gold:#AB9461;--gold-d:#8a7340;--gold-dd:#6f5c2e;--gold-t:#74602f;--gold-l:#d8c79c;--gold-xl:#f6efe1;
+  --cream:#f4efe5;--bg:#FAF9F6;--sand:#EDE7DB;--field:#958c7a;--ink:#1f2a3d;--slate:#5d6a82;--mist:#c3cde0;--snow:#e6ebf4;
+  --serif:'Cormorant Garamond',Georgia,'Times New Roman',serif;--sans:Inter,system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+  --r:24px;--r-md:16px;--r-sm:12px;
+  --sh:0 1px 2px rgba(20,35,64,.06),0 12px 28px -14px rgba(20,35,64,.2),0 40px 80px -40px rgba(20,35,64,.3);
+  --sh-btn:0 14px 30px -14px rgba(111,92,46,.9);
+  --sec:clamp(64px,10vw,128px);--ease:cubic-bezier(.2,.7,.2,1);
+  display:block;position:relative;background:var(--bg);color:var(--ink);font:400 17px/1.65 var(--sans);text-align:left;-webkit-font-smoothing:antialiased;overflow-x:clip}
+.bw *,.bw *::before,.bw *::after{box-sizing:border-box}
+.bw [hidden]{display:none!important}
+.bw img{display:block;max-width:100%;height:auto}
+.bw a{color:var(--navy);text-underline-offset:3px}
+.bw a:focus-visible,.bw button:focus-visible,.bw summary:focus-visible,.bw input:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.bw h1,.bw h2,.bw h3{font-family:var(--serif);font-weight:600;line-height:1.08;letter-spacing:-.01em;color:var(--navy);margin:0 0 .45em;text-wrap:balance;font-variant-numeric:lining-nums}
+.bw h1{font-size:clamp(2.4rem,7.4vw,4.2rem)}
+.bw h2{font-size:clamp(1.95rem,4.8vw,3rem)}
+.bw h3{font-size:1.5rem}
+.bw h1 em,.bw h2 em{font-style:italic;font-weight:500;color:var(--gold-t)}
+.bw p{margin:0 0 1em}
+.bw ul,.bw ol{margin:0;padding:0;list-style:none}
+.bw b,.bw strong{font-weight:600}
+.bw mark{background:#fff0b8;color:#1f2a3d;padding:.05em .3em;border-radius:4px;font-size:.92em;font-style:normal}
+.bw .wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+.bw .narrow{max-width:700px;margin-left:auto;margin-right:auto}
+.bw .center{text-align:center}
+.bw section{padding:var(--sec) 0}
+.bw .eyebrow{display:inline-flex;align-items:center;gap:12px;font-size:.75rem;font-weight:600;line-height:1.4;letter-spacing:.18em;text-transform:uppercase;color:var(--gold-t);margin:0 0 18px}
+.bw .eyebrow::before{content:"";width:28px;height:1px;background:currentColor;flex:none}
+.bw .center .eyebrow::after{content:"";width:28px;height:1px;background:currentColor;flex:none}
+.bw .lead{font-size:clamp(1.1rem,1.8vw,1.25rem);line-height:1.6;color:var(--slate)}
+.bw .cream{background:var(--cream)}
+.bw .dark{background:var(--deep);color:var(--snow)}
+.bw .dark h1,.bw .dark h2,.bw .dark h3{color:#fff}
+.bw .dark h1 em,.bw .dark h2 em{color:var(--gold-l)}
+.bw .dark .eyebrow{color:var(--gold-l)}
+.bw .dark .lead{color:var(--mist)}
+.bw .dark a:focus-visible,.bw .dark button:focus-visible{outline-color:var(--gold-l)}
+.bw .sig{font:italic 500 1.75rem/1.2 var(--serif);color:var(--gold-t);margin:0}
+.bw .dark .sig{color:var(--gold-l)}
+.bw .rise{animation:bw-rise .8s var(--ease) both}
+@keyframes bw-rise{from{opacity:0;transform:translateY(14px)}}
+
+/* Buttons: pill, darker gold for 4.5:1 with white */
+.bw .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:56px;padding:14px 32px;border:0;border-radius:999px;background:var(--gold-d);color:#fff;font:600 1.04rem/1.2 var(--sans);text-align:center;text-decoration:none;cursor:pointer;box-shadow:var(--sh-btn);transition:background-color .2s,transform .25s var(--ease),box-shadow .25s}
+.bw .btn:hover{background:var(--gold-dd);transform:translateY(-2px)}
+.bw .btn:active{transform:translateY(0)}
+.bw .btn.navy{background:var(--navy);box-shadow:0 14px 30px -14px rgba(26,47,82,.8)}
+.bw .btn.navy:hover{background:var(--navy-d)}
+.bw .btn.ghost{background:transparent;color:var(--navy);box-shadow:inset 0 0 0 1.5px var(--navy)}
+.bw .btn.ghost:hover{background:var(--navy);color:#fff}
+.bw .dark .btn.ghost{color:#fff;box-shadow:inset 0 0 0 1.5px var(--gold-l)}
+.bw .dark .btn.ghost:hover{background:var(--gold-l);color:var(--deep)}
+.bw .btn.block{width:100%}
+.bw .micro{font-size:.86rem;line-height:1.5;color:var(--slate);margin:12px 0 0}
+
+/* Cards, quotes */
+.bw .card{background:#fff;border:1px solid var(--sand);border-radius:var(--r);padding:clamp(24px,5vw,40px);box-shadow:var(--sh);color:var(--ink)}
+.bw .quote{margin:0;background:#fff;border:1px solid var(--sand);border-radius:var(--r);padding:clamp(24px,4vw,36px);box-shadow:var(--sh)}
+.bw .quote p{font:italic 500 clamp(1.3rem,2.6vw,1.6rem)/1.4 var(--serif);color:var(--navy);margin:0 0 20px}
+.bw .quote footer{display:flex;align-items:center;gap:14px;font-size:.92rem;line-height:1.4;color:var(--slate)}
+.bw .quote footer::before{content:"";width:28px;height:1px;background:var(--gold-d);flex:none}
+.bw .quote footer.has-img::before{display:none}
+.bw .quote footer img{width:52px;height:52px;border-radius:50%;object-fit:cover;flex:none}
+.bw .quote footer b{color:var(--ink)}
+
+/* Countdown */
+.bw .cd{display:inline-flex;gap:8px;font-variant-numeric:tabular-nums}
+.bw .cd>span{display:flex;flex-direction:column;align-items:center;min-width:66px;padding:10px 6px 8px;border-radius:var(--r-sm);background:rgba(255,255,255,.08);border:1px solid rgba(216,199,156,.35)}
+.bw .cd b{font:600 2rem/1 var(--serif);color:#fff}
+.bw .cd small{margin-top:6px;font-size:.68rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--gold-l)}
+.bw .cd.light>span{background:var(--bg);border-color:var(--sand)}
+.bw .cd.light b{color:var(--navy)}
+.bw .cd.light small{color:var(--gold-t)}
+
+/* Forms: styles both the native Kajabi form moved into [data-kajabi-form] and the preview field spec */
+.bw .kform form{display:grid;gap:14px;margin:0;text-align:left}
+.bw .kform .field,.bw .kform .form-group{display:grid;gap:6px;margin:0}
+.bw .kform label{font-size:.88rem;font-weight:600;color:var(--ink)}
+.bw .kform input:not([type=checkbox]):not([type=radio]):not([type=submit]):not([type=hidden]),.bw .kform select{display:block;width:100%;min-height:52px;margin:0;padding:12px 16px;border:1px solid var(--field);border-radius:var(--r-sm);background:#fff;color:var(--ink);font:400 17px/1.3 var(--sans);box-shadow:none}
+.bw .kform input::placeholder{color:#6b7385}
+.bw .kform input:focus{border-color:var(--navy);outline:3px solid rgba(171,148,97,.5);outline-offset:1px}
+.bw .kform .consent,.bw .kform .checkbox label{display:flex;gap:12px;align-items:flex-start;font-size:.88rem;font-weight:400;line-height:1.5;color:var(--slate)}
+.bw .kform input[type=checkbox]{flex:none;width:22px;height:22px;margin:1px 0 0;accent-color:var(--navy)}
+.bw .kform [type=submit]{display:flex;align-items:center;justify-content:center;width:100%;min-height:56px;margin:6px 0 0;padding:14px 28px;border:0;border-radius:999px;background:var(--gold-d);color:#fff;font:600 1.04rem/1.2 var(--sans);cursor:pointer;box-shadow:var(--sh-btn);transition:background-color .2s,transform .25s var(--ease)}
+.bw .kform [type=submit]:hover{background:var(--gold-dd);transform:translateY(-2px)}
+.bw .kform .help{display:block;font-size:.82rem;line-height:1.5;color:var(--slate)}
+.bw .done-msg{font:italic 500 1.6rem/1.3 var(--serif);color:var(--navy);margin:0}
+
+@media (prefers-reduced-motion:reduce){.bw *,.bw *::before,.bw *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+/* ---- page: takk ---- */
+.bw .page{padding:clamp(40px,8vw,104px) 0;background:radial-gradient(800px 480px at 50% -12%,var(--gold-xl),transparent 65%),linear-gradient(180deg,var(--bg),var(--cream))}
+.bw .page .card{max-width:720px;margin:0 auto;padding:clamp(28px,6vw,56px)}
+.bw .page h1{font-size:clamp(2.2rem,6.4vw,3.4rem)}
+.bw .page h2{font-size:clamp(1.6rem,4vw,2rem);margin-top:40px}
+.bw .steps{display:grid;gap:12px;margin:22px 0 36px;counter-reset:s}
+.bw .steps li{counter-increment:s;position:relative;padding:20px 20px 20px 72px;background:var(--bg);border:1px solid var(--sand);border-radius:var(--r-md)}
+.bw .steps li::before{content:counter(s);position:absolute;left:20px;top:18px;display:flex;align-items:center;justify-content:center;width:36px;height:36px;border:1px solid var(--gold);border-radius:50%;font:600 1.3rem/1 var(--serif);color:var(--gold-t)}
+.bw .steps b{color:var(--navy)}
+.bw .steps i{font-family:var(--serif);font-size:1.2rem;color:var(--navy)}
+.bw .steps .btn{min-height:48px;padding:10px 22px;font-size:.95rem;margin-top:12px}
+.bw .bye{display:flex;align-items:center;gap:16px;padding-top:28px;border-top:1px solid var(--sand)}
+.bw .bye img{width:64px;height:64px;border-radius:50%;object-fit:cover;object-position:50% 25%;flex:none}
+.bw .bye p{margin:0}
+
+/* polish: lighter depth, lining figures, compact mobile cards */
+.bw{--sh:0 1px 2px rgba(20,35,64,.05),0 16px 36px -24px rgba(20,35,64,.28);font-variant-numeric:lining-nums}
+.bw .signs li,.bw .learn li{box-shadow:none}
+@media(max-width:640px){
+  .bw .learn li{display:flex;gap:14px;align-items:flex-start;padding:18px}
+  .bw .learn li::before{flex:none;width:34px;height:34px;margin:0;font-size:1.1rem}
+  .bw .signs li{padding:14px 16px;gap:12px}
+  .bw .card{padding:22px}
+}
+/* /polish */
+
+/* jul: festive layer (night sky, stars, soft snow, pine sprig, star divider) */
+.bw{--berry:#9b3d45;--night:#0f1a30;--night-2:#1a2b4d}
+:is(.bw .jul-night,.bw.jul-night){position:relative;isolation:isolate;background:radial-gradient(1100px 520px at 50% -12%,rgba(216,199,156,.22),transparent 62%),linear-gradient(180deg,var(--night-2),var(--night))!important;color:#e6ebf4}
+:is(.bw .jul-night,.bw.jul-night)::before{content:"";position:absolute;inset:0;z-index:-1;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260' viewBox='0 0 260 260'%3E%3Cg fill='%23d8c79c'%3E%3Cpath d='M40 30l2 6 6 2-6 2-2 6-2-6-6-2 6-2z' opacity='.7'/%3E%3Cpath d='M190 70l1.5 4.5 4.5 1.5-4.5 1.5-1.5 4.5-1.5-4.5-4.5-1.5 4.5-1.5z' opacity='.55'/%3E%3Cpath d='M120 180l2.5 7 7 2.5-7 2.5-2.5 7-2.5-7-7-2.5 7-2.5z' opacity='.6'/%3E%3Cpath d='M230 210l1.2 3.6 3.6 1.2-3.6 1.2-1.2 3.6-1.2-3.6-3.6-1.2 3.6-1.2z' opacity='.5'/%3E%3Ccircle cx='90' cy='60' r='1.2' opacity='.6'/%3E%3Ccircle cx='160' cy='130' r='1' opacity='.5'/%3E%3Ccircle cx='30' cy='150' r='1.4' opacity='.45'/%3E%3Ccircle cx='210' cy='20' r='1' opacity='.5'/%3E%3Ccircle cx='70' cy='230' r='1.1' opacity='.5'/%3E%3Ccircle cx='250' cy='150' r='1.2' opacity='.4'/%3E%3C/g%3E%3C/svg%3E"),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260' viewBox='0 0 260 260'%3E%3Cg fill='%23d8c79c'%3E%3Cpath d='M40 30l2 6 6 2-6 2-2 6-2-6-6-2 6-2z' opacity='.7'/%3E%3Cpath d='M190 70l1.5 4.5 4.5 1.5-4.5 1.5-1.5 4.5-1.5-4.5-4.5-1.5 4.5-1.5z' opacity='.55'/%3E%3Cpath d='M120 180l2.5 7 7 2.5-7 2.5-2.5 7-2.5-7-7-2.5 7-2.5z' opacity='.6'/%3E%3Cpath d='M230 210l1.2 3.6 3.6 1.2-3.6 1.2-1.2 3.6-1.2-3.6-3.6-1.2 3.6-1.2z' opacity='.5'/%3E%3Ccircle cx='90' cy='60' r='1.2' opacity='.6'/%3E%3Ccircle cx='160' cy='130' r='1' opacity='.5'/%3E%3Ccircle cx='30' cy='150' r='1.4' opacity='.45'/%3E%3Ccircle cx='210' cy='20' r='1' opacity='.5'/%3E%3Ccircle cx='70' cy='230' r='1.1' opacity='.5'/%3E%3Ccircle cx='250' cy='150' r='1.2' opacity='.4'/%3E%3C/g%3E%3C/svg%3E");background-size:380px 380px,560px 560px;background-position:0 0,190px 110px;opacity:.42;pointer-events:none}
+:is(.bw .jul-night,.bw.jul-night)::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:.55;
+background-image:radial-gradient(2px 2px at 20px 30px,#fff,transparent),radial-gradient(1.5px 1.5px at 120px 80px,#fff,transparent),radial-gradient(2px 2px at 200px 150px,#fff,transparent),radial-gradient(1.5px 1.5px at 60px 190px,#fff,transparent),radial-gradient(1px 1px at 160px 230px,#fff,transparent);
+background-size:240px 240px;animation:jul-snow 26s linear infinite}
+@keyframes jul-snow{from{background-position:0 0}to{background-position:40px 240px}}
+@media (prefers-reduced-motion:reduce){:is(.bw .jul-night,.bw.jul-night)::after{animation:none}}
+:is(.bw .jul-night,.bw.jul-night) h1,:is(.bw .jul-night,.bw.jul-night) h2,:is(.bw .jul-night,.bw.jul-night) h3{color:#fff}
+:is(.bw .jul-night,.bw.jul-night) h1 em,:is(.bw .jul-night,.bw.jul-night) h2 em{color:var(--gold-l)}
+:is(.bw .jul-night,.bw.jul-night) .lead,:is(.bw .jul-night,.bw.jul-night) p{color:#c9d2e3}
+:is(.bw .jul-night,.bw.jul-night) .eyebrow{color:var(--gold-l)}
+.bw .jul-sprig{position:relative}
+.bw .jul-sprig::after{content:"";position:absolute;top:-26px;right:-18px;width:150px;height:100px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='120' viewBox='0 0 180 120' fill='none' stroke='%23AB9461' stroke-width='1.6' stroke-linecap='round'%3E%3Cpath d='M8 100C50 80 100 60 172 18'/%3E%3Cpath d='M30 90l-2 -14M30 90l10 12'/%3E%3Cpath d='M52 80l0 -14M52 80l12 12'/%3E%3Cpath d='M74 70l2 -14M74 70l13 12'/%3E%3Cpath d='M96 60l3 -14M96 60l13 12'/%3E%3Cpath d='M118 50l4 -14M118 50l13 12'/%3E%3Cpath d='M140 38l5 -14M140 38l12 12'/%3E%3Cpath d='M160 26l5 -14M160 26l10 12'/%3E%3Ccircle cx='60' cy='92' r='4' fill='%239b3d45' stroke='none'/%3E%3Ccircle cx='70' cy='97' r='3.4' fill='%239b3d45' stroke='none'/%3E%3Ccircle cx='64' cy='101' r='3' fill='%23b4574a' stroke='none'/%3E%3C/svg%3E") no-repeat center/contain;pointer-events:none;transform:rotate(-4deg)}
+.bw .jul-div{display:block;width:140px;height:16px;margin:0 auto 18px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='16' viewBox='0 0 140 16'%3E%3Cpath d='M0 8h56M84 8h56' stroke='%23AB9461' stroke-width='1'/%3E%3Cpath d='M70 1l2 5 5 2-5 2-2 5-2-5-5-2 5-2z' fill='%23AB9461'/%3E%3C/svg%3E") no-repeat center/contain}
+.bw .jul-ribbon{display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border-radius:999px;background:var(--berry);color:#fff;font-size:.78rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+@media(max-width:640px){.bw .jul-sprig::after{width:110px;height:74px;top:-20px;right:-8px}}
+
+:is(.bw .jul-night,.bw.jul-night) .lead b{color:#fff}
+:is(.bw .jul-night,.bw.jul-night) .tag{background:rgba(255,255,255,.08);border:1px solid rgba(216,199,156,.45);color:#f2ead8}
+:is(.bw .jul-night,.bw.jul-night) .card{color:var(--ink)}
+:is(.bw .jul-night,.bw.jul-night) .card h1,:is(.bw .jul-night,.bw.jul-night) .card h2,:is(.bw .jul-night,.bw.jul-night) .card h3{color:var(--navy)}
+:is(.bw .jul-night,.bw.jul-night) .card h1 em,:is(.bw .jul-night,.bw.jul-night) .card h2 em{color:#74602f}
+:is(.bw .jul-night,.bw.jul-night) .card p,:is(.bw .jul-night,.bw.jul-night) .card .lead{color:var(--slate)}
+:is(.bw .jul-night,.bw.jul-night) .card .eyebrow{color:#74602f}
+.bw .price .jul-ribbon{margin:0 0 12px}
+:is(.bw .jul-night,.bw.jul-night) .btn.ghost,:is(.bw .jul-night,.bw.jul-night) .ghost{color:#fff;box-shadow:inset 0 0 0 1.5px var(--gold-l)}
+/* opening the offer: soft rise instead of a jump */
+.bw [data-gate]:not([hidden]){animation:jul-open .6s cubic-bezier(.2,.7,.2,1) both}
+@keyframes jul-open{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.bw [data-gate]:not([hidden]){animation:none}}
+/* calendar doors: number and date never covered; status badge sits in the corner */
+.bw .door{justify-content:center!important;gap:8px;padding:30px 8px 14px!important;background:linear-gradient(180deg,#22365e,#142340);box-shadow:inset 0 0 0 5px rgba(15,26,48,.55),inset 0 0 0 6px rgba(216,199,156,.28)}
+.bw .door .n{font-style:normal!important;font-weight:600!important;font-size:2.4rem!important;line-height:1;color:var(--gold-l)}
+.bw .door .dt{color:#c3cde0!important}
+.bw .door.locked{background:linear-gradient(180deg,#17264a,#101b33)!important}
+.bw .door.locked .n{color:#8f9cb8!important}
+.bw .door.locked::before{top:10px!important;right:10px;left:auto!important;margin:0!important;width:14px!important;height:14px!important;opacity:.8}
+.bw .door.done{background:linear-gradient(180deg,#2b4069,#1c2d4f)!important}
+.bw .door.done::after{top:8px!important;right:8px;left:auto!important;margin:0!important;width:24px!important;height:24px!important;background-size:14px!important;box-shadow:0 0 0 3px rgba(15,26,48,.6)}
+.bw .door.today{background:linear-gradient(180deg,#2c4370,#1b2c50)!important}
+.bw .door.today::before{content:"I dag";position:absolute;top:8px;left:50%;transform:translateX(-50%);padding:2px 10px;border-radius:999px;background:var(--berry);color:#fff;font:700 .62rem/1.6 Inter,system-ui,sans-serif;letter-spacing:.1em;text-transform:uppercase}
+.bw .door.today::before{white-space:nowrap}
+.bw .learn li::before,.bw .steps li::before,.bw ol li::before,.bw .door .n{font-family:Inter,system-ui,sans-serif!important;font-style:normal!important;font-variant-numeric:lining-nums}
+.bw .door .n{font-size:1.9rem!important;font-weight:600!important}
+.bw .cd b{font-family:Inter,system-ui,sans-serif!important;font-variant-numeric:lining-nums tabular-nums;font-weight:600}
+.bw .shut,.bw .closed-s{min-height:100vh;display:flex;align-items:center}
+.bw .door .t{display:none!important}
+.bw .kform .consent{min-height:44px;padding:8px 0;cursor:pointer}
+.bw .kform input[type=checkbox]{width:24px!important;height:24px!important}
+:is(:is(.bw .jul-night,.bw.jul-night),.bw.jul-night) .shut,.bw.bw-cal .top{background:transparent}
+:is(.bw .jul-night,.bw.jul-night) dialog p,:is(.bw .jul-night,.bw.jul-night) dialog .lead,:is(.bw .jul-night,.bw.jul-night) dialog li{color:var(--slate)}
+:is(.bw .jul-night,.bw.jul-night) dialog h1,:is(.bw .jul-night,.bw.jul-night) dialog h2,:is(.bw .jul-night,.bw.jul-night) dialog h3,:is(.bw .jul-night,.bw.jul-night) dialog b{color:var(--navy)}
+:is(.bw .jul-night,.bw.jul-night) dialog .eyebrow,:is(.bw .jul-night,.bw.jul-night) dialog .eyebrow *{color:#74602f}
+:is(.bw .jul-night,.bw.jul-night) dialog .btn.ghost,:is(.bw .jul-night,.bw.jul-night) dialog .ghost,:is(.bw .jul-night,.bw.jul-night) .card .btn.ghost,:is(.bw .jul-night,.bw.jul-night) .card .ghost{color:var(--navy);box-shadow:inset 0 0 0 1.5px var(--navy);background:transparent}
+:is(.bw .jul-night,.bw.jul-night) dialog .btn.ghost:hover,:is(.bw .jul-night,.bw.jul-night) .card .btn.ghost:hover{background:var(--navy);color:#fff}
+:is(.bw .jul-night,.bw.jul-night) .card li{color:var(--ink)}
+/* /jul */
+/* runde 2: same theme as runde 1 (night sky, gold, soft snow). Layout tweaks: the photo has its own column instead of
+   sitting on the form. A few festive details: a string of lights across the top of dark sections, a twinkle on the lights,
+   a gold star in the date tag, a countdown to the live. */
+.bw .fx-grid{display:grid;gap:28px;align-items:start}
+@media(min-width:940px){.bw .fx-grid{grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:72px}}
+.bw .fx-photo{position:relative;margin:0 auto;width:min(170px,46%)}
+@media(min-width:940px){.bw .fx-photo{width:100%;max-width:450px;margin:8px 0 0}}
+.bw .fx-photo .frame{position:relative;aspect-ratio:4/5;border-radius:999px 999px 24px 24px;overflow:hidden;background:var(--deep);border:1px solid rgba(216,199,156,.6);box-shadow:0 30px 60px -30px rgba(0,0,0,.7)}
+.bw .fx-photo .frame img{width:100%;height:100%;object-fit:cover;object-position:50% 18%}
+.bw .fx-photo figcaption{margin-top:16px;text-align:center;font-size:.92rem;line-height:1.4;color:#c9d2e3}
+.bw .fx-photo figcaption b{display:block;font:600 1.15rem/1.3 var(--serif);color:#fff}
+.bw .fx-main{max-width:560px}
+@media(max-width:939px){.bw .fx-main{margin:0 auto}}
+.bw .fx-main .tag::before{width:12px;height:12px;border-radius:0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M8 0l2 6 6 2-6 2-2 6-2-6-6-2 6-2z' fill='%23d8c79c'/%3E%3C/svg%3E") no-repeat center/contain}
+.bw .fx-count{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px;margin:20px 0 26px;font-size:.95rem}
+.bw .fx-count span{display:inline-flex;align-items:baseline;gap:4px}
+.bw .fx-count b{font:600 1.5rem/1 var(--sans);color:var(--gold-l);font-variant-numeric:lining-nums tabular-nums}
+.bw .fx-main .signup{padding:clamp(22px,4vw,32px)}
+.bw .fx-main .signup h2{font-size:clamp(1.5rem,3vw,1.85rem);margin-bottom:16px}
+.bw .fx-lights{position:relative}
+.bw .fx-lights::before{content:"";position:absolute;left:0;right:0;top:0;height:34px;z-index:1;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='34' viewBox='0 0 240 34'%3E%3Cpath d='M0 6 Q60 30 120 6 T240 6' fill='none' stroke='%23d8c79c' stroke-opacity='.55' stroke-width='1'/%3E%3Cg%3E%3Ccircle cx='30' cy='15' r='3.2' fill='%23f3d98b'/%3E%3Ccircle cx='60' cy='18' r='3.2' fill='%23c9575f'/%3E%3Ccircle cx='90' cy='15' r='3.2' fill='%23f3d98b'/%3E%3Ccircle cx='150' cy='15' r='3.2' fill='%23f3d98b'/%3E%3Ccircle cx='180' cy='18' r='3.2' fill='%23c9575f'/%3E%3Ccircle cx='210' cy='15' r='3.2' fill='%23f3d98b'/%3E%3C/g%3E%3C/svg%3E") repeat-x 0 0/240px 34px;animation:fx-glow 2.8s ease-in-out infinite alternate}
+@keyframes fx-glow{from{opacity:.65}to{opacity:1}}
+@media (prefers-reduced-motion:reduce){.bw .fx-lights::before{animation:none}}
+.bw .kform textarea{width:100%;min-height:72px;padding:12px 16px;border:1px solid var(--field);border-radius:12px;font:inherit;background:#fff}
+.bw .field-check{display:flex!important;grid-template-columns:none;gap:12px;align-items:center;min-height:44px;cursor:pointer;font-size:.95rem;font-weight:500!important}
+.bw .field-check input{flex:none;width:22px;height:22px;margin:0;cursor:pointer}
+.bw .live-bar{position:sticky;top:0;z-index:5;margin:0;padding:12px 20px;background:var(--deep);color:#fff;font-weight:500;text-align:center}
+.bw .live-bar::before{content:"";display:inline-block;vertical-align:1px;margin-right:10px;width:9px;height:9px;border-radius:50%;background:#e0676e;box-shadow:0 0 0 4px rgba(224,103,110,.25)}
+.bw .live-bar a{color:var(--gold-l);font-weight:600}
+.bw .three{display:grid;gap:20px;margin-top:36px}
+@media(min-width:860px){.bw .three{grid-template-columns:repeat(3,1fr)}}
+.bw .three .card{padding:28px}
+.bw .three .num{display:inline-flex;width:38px;height:38px;border-radius:50%;align-items:center;justify-content:center;background:var(--deep);color:var(--gold-l);font-weight:600;margin-bottom:14px}
+.bw .good{display:grid;gap:12px;margin-top:20px}
+.bw .good li{padding-left:26px;position:relative}
+.bw .good li::before{content:"";position:absolute;left:0;top:.45em;width:12px;height:12px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M8 0l2 6 6 2-6 2-2 6-2-6-6-2 6-2z' fill='%23d8c79c'/%3E%3C/svg%3E") no-repeat center/contain;filter:brightness(.8)}
+.bw .fx-btns{display:flex;flex-wrap:wrap;gap:12px;margin:8px 0 28px}
+.bw .page .card h3{margin-top:1.2em}
+</style>
+
+<div class="bw" data-bw-page="takk">
+  <div class="page jul-night fx-lights">
+    <div class="wrap">
+      <div class="card rise jul-sprig">
+        <div data-state-show="prelive">
+          <p class="eyebrow">Du er påmeldt</p>
+          <h1>Vi ses <em>onsdag kl. 12.00</em></h1>
+          <p class="lead">Lenken til lunsjpausen ligger i e-posten jeg nettopp sendte deg. Finner du den ikke, så sjekk Reklame eller Søppelpost.</p>
+          <p class="fx-btns"><a class="btn navy" href="#" data-gcal>Legg i Google Kalender</a> <a class="btn ghost" href="#" data-ics>Apple og Outlook</a></p>
+          <h2>Én ting før onsdag</h2>
+          <p>Skriv ned alt som står på juleplanene dine. Også det ingen har bedt deg om. Vi skal bruke lista i lunsjpausen.</p>
+          <h3>Vil du ha en forsmak?</h3>
+          <p>Se julevideoen min, 20 minutter. Du trenger ikke, men den er der hvis du vil.</p>
+          <p><a class="btn ghost" href="#" data-link="video">Se julevideoen</a></p>
+        </div>
+        <div data-state-show="live" hidden>
+          <p class="eyebrow">Lunsjpause med Maren</p>
+          <h1>Vi er live <em>nå</em></h1>
+          <p class="lead">Ta med lunsjen og lista di.</p>
+          <p><a class="btn" href="#" data-link="live">Bli med nå</a></p>
+        </div>
+        <div data-state-show="etter" hidden>
+          <p class="eyebrow">Lunsjpausen er over</p>
+          <h1>Opptaket ligger ute <em>til torsdag kl. 23.59</em></h1>
+          <p class="lead">Du kan se hele lunsjpausen i opptaket, også spørsmålene.</p>
+          <p><a class="btn" href="#" data-link="video">Se opptaket</a></p>
+        </div>
+        <div data-state-show="closed" hidden>
+          <h1>Påmeldingen er stengt</h1>
+          <p class="lead">Takk for at du var innom. Jeg ønsker deg en fredelig jul.</p>
+        </div>
+        <div class="bye">
+          <img src="https://haphuongharley-wq.github.io/maren-bw-2026-review/pages/img/maren-portrett-128.jpg" alt="Maren Kvalvaag-Toven" width="64" height="64" loading="lazy">
+          <div><p data-state-show="prelive">Vi snakkes onsdag,</p><p class="sig">Klem fra Maren</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>/* preview only: render each empty form placeholder's field spec and route submits to the next preview */
+document.querySelectorAll('.bw [data-kajabi-form]').forEach(function(ph){
+  var t=ph.querySelector('template[data-preview-form]');if(!t||ph.querySelector('form'))return;
+  ph.appendChild(t.content.cloneNode(true));
+  var next=JSON.parse(t.getAttribute('data-next')||'{}');
+  ph.querySelector('form').addEventListener('submit',function(e){e.preventDefault();var s=ph.closest('.bw').getAttribute('data-state');if(next[s])location.href=next[s];});
+});
+</script>
+<script>
+(function(){
+  // ---- CONFIG ----
+  var CONFIG={
+    live:'',                                                    // link to the live session (fill in)
+    video:'https://www.detlillepusterommet.no/julevideo-se'     // full URL of the video page
+  };
+  // ----------------
+  var PAGE='takk';
+  var STATES=[
+    {name:'prelive'},
+    {name:'live',from:'2026-12-09T12:00'},
+    {name:'etter',from:'2026-12-09T12:45'},
+    {name:'closed',from:'2026-12-11T00:00'}
+  ];
+  // ---- base helpers (same in all four snippets) ----
+  var root=document.querySelector('.bw[data-bw-page="'+PAGE+'"]');if(!root)return;
+  var TZ='Europe/Oslo',q=new URLSearchParams(location.search),preview=q.get('state'),now=Date.now();
+  function off(ms){var p={};new Intl.DateTimeFormat('en-US',{timeZone:TZ,hourCycle:'h23',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',second:'2-digit'}).formatToParts(new Date(ms)).forEach(function(x){p[x.type]=+x.value;});return Date.UTC(p.year,p.month-1,p.day,p.hour,p.minute,p.second)-ms;}
+  function at(s){var m=s.match(/(\d+)-(\d+)-(\d+)T(\d+):(\d+)/),g=Date.UTC(+m[1],m[2]-1,+m[3],+m[4],+m[5]);return g-off(g-off(g));} // Oslo wall time to UTC ms, DST-safe
+  function resolve(list){ // ?state= wins (previews); otherwise the last state whose "from" has passed
+    if(preview&&list.some(function(s){return s.name===preview;}))return preview;
+    var cur=list[0].name;list.forEach(function(s){if(!s.from||now>=at(s.from))cur=s.name;});return cur;
+  }
+  function shows(el,state){return el.getAttribute('data-state-show').split(' ').indexOf(state)>=0;}
+  function apply(state){root.setAttribute('data-state',state);root.querySelectorAll('[data-state-show]').forEach(function(el){el.hidden=!shows(el,state);});}
+  function forms(state){ // native Kajabi form sections placed after this code section fill the placeholders, in order
+    var nat=[].filter.call(document.querySelectorAll('form[action*="/forms/"]'),function(f){return !root.contains(f)&&(root.compareDocumentPosition(f)&4);});
+    root.querySelectorAll('[data-kajabi-form]').forEach(function(ph,i){
+      var f=nat[i],tpl=ph.querySelector('template'),src=tpl&&tpl.content.querySelector('[type=submit]');
+      if(f){
+        var sec=f.closest('section,.section');ph.appendChild(f);
+        if(sec&&!sec.contains(root)&&!sec.querySelector('form'))sec.style.display='none';
+        var b=f.querySelector('[type=submit]');
+        if(b&&src){if(b.tagName==='BUTTON')b.innerHTML=src.innerHTML;else{var sp=[].filter.call(src.querySelectorAll('[data-state-show]'),function(s){return shows(s,state);})[0];b.value=(sp||src).textContent.trim();}}
+      }
+      ph.parentNode.querySelectorAll('[data-help-for]').forEach(function(h){var inp=ph.querySelector('input[type='+h.getAttribute('data-help-for')+']');if(inp)inp.insertAdjacentElement('afterend',h);});
+    });
+    if(q.get('meldt')==='1'){root.querySelectorAll('[data-meldt-hide]').forEach(function(el){el.hidden=true;});root.querySelectorAll('[data-meldt-show]').forEach(function(el){el.hidden=false;});}
+  }
+  function pad(n){return(n<10?'0':'')+n;}
+  function countdowns(spec){ // [data-countdown="key"] -> spec[key] (Oslo time); children [data-cd=d|h|m|s]
+    root.querySelectorAll('[data-countdown]').forEach(function(el){
+      var s=spec[el.getAttribute('data-countdown')];if(!s||el.closest('[data-state-show][hidden]'))return;
+      var target=at(s)+(/23:59$/.test(s)?59000:0),days=el.querySelector('[data-cd=d]'),secs=el.querySelector('[data-cd=s]'),done=false;
+      function tick(){
+        var t=Math.max(0,target-Date.now());
+        if(preview&&(t===0||t>7*864e5))t=(9*3600+17*60+42)*1000+(days?2*864e5:0); // stable value in previews
+        if(!preview&&t===0&&!done){done=true;setTimeout(function(){location.reload();},1500);} // next state
+        var x=Math.floor(t/1000),h=Math.floor(x/3600);
+        if(days){days.textContent=Math.floor(h/24);h%=24;}
+        el.querySelector('[data-cd=h]').textContent=pad(h);
+        el.querySelector('[data-cd=m]').textContent=pad(Math.floor(x%3600/60));
+        if(secs)secs.textContent=pad(x%60);
+      }
+      tick();setInterval(tick,1000);
+    });
+  }
+  // ---- page ----
+  function cal(){ // Google Calendar link and an .ics file for the live session (12.00 to 12.45)
+    var s=at('2026-12-09T12:00'),e=at('2026-12-09T12:45');function f(ms){return new Date(ms).toISOString().replace(/[-:]/g,'').slice(0,15)+'Z';}
+    var t='Lunsjpause med Maren',d='Lenken til lunsjpausen ligger i e-posten fra Maren.';
+    root.querySelectorAll('[data-gcal]').forEach(function(a){a.href='https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent(t)+'&dates='+f(s)+'/'+f(e)+'&details='+encodeURIComponent(d)+'&ctz=Europe/Oslo';a.target='_blank';a.rel='noopener';});
+    var ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Det lille pusterommet//Lunsjpause//NO','BEGIN:VEVENT','UID:lunsjpause-2026-12-09@detlillepusterommet.no','DTSTAMP:'+f(Date.now()),'DTSTART:'+f(s),'DTEND:'+f(e),'SUMMARY:'+t,'DESCRIPTION:'+d,'END:VEVENT','END:VCALENDAR'].join('\r\n');
+    root.querySelectorAll('[data-ics]').forEach(function(a){a.href='data:text/calendar;charset=utf-8,'+encodeURIComponent(ics);a.download='lunsjpause-med-maren.ics';});
+  }
+  // Reload at the next state change (within a day), so an open tab follows the schedule. Never while a video plays.
+  function nextReload(){
+    if(preview)return;var n=STATES.filter(function(x){return x.from&&at(x.from)>now;})[0];if(!n||at(n.from)-now>864e5)return;
+    setTimeout(function(){var v=root.querySelector('video');if(v&&!v.paused&&!v.ended)v.addEventListener('pause',function(){location.reload();},{once:true});else location.reload();},at(n.from)-now+1500);
+  }
+  if(/github\.io|^file:/.test(location.href))CONFIG.video='video.html';
+  var state=resolve(STATES);
+  apply(state);
+  root.querySelectorAll('[data-link]').forEach(function(a){a.href=CONFIG[a.getAttribute('data-link')]||'#';});
+  cal();nextReload();
+})();
+</script><script>document.documentElement.setAttribute('data-state',document.querySelector('.bw').getAttribute('data-state'));</script><script src="review-bar.js"></script></body></html>

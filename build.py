@@ -114,7 +114,7 @@ DOCS = [
     ("kjoreplan", "01-lunsjpause-kjoreplan-no.md", "Kjøreplan · Lunsjpause med Maren",
      "Onsdag 9. desember kl. 12.00 til 12.45."),
     ("sider", "02-sider-no.md", "Sider · Lunsjpause med Maren",
-     "Tekst og tilstander for påmelding, takk-side og video- og tilbudsside. <a href=\"pages/registrering.html\">Se påmeldingssiden med nytt tema</a>."),
+     "Tekst og tilstander for påmelding, takk-side og video- og tilbudsside. Se sidene: <a href=\"pages/registrering.html\">påmelding</a>, <a href=\"pages/takk.html\">takk-side</a>, <a href=\"pages/video.html\">video og tilbud</a>."),
     ("eposter", "03-eposter-no.md", "E-poster og SMS · Lunsjpause med Maren",
      "Invitasjoner, påminnelser, salg etter lunsjpausen og SMS."),
 ]
@@ -151,6 +151,10 @@ for i, s in enumerate(Presentation(DECK).slides, 1):
 PAGES = {
     "registrering": ("Påmelding · Lunsjpause med Maren",
                      "pameldning:Før live (til 9. des 11.59)|live:Under live (12.00 til 12.45)|etter:Etter live (til 10. des)|closed:Stengt (fra 11. des)"),
+    "takk": ("Takk for påmeldingen · Lunsjpause med Maren",
+             "prelive:Før live|live:Under live|etter:Etter live (til 10. des)|closed:Stengt (fra 11. des)"),
+    "video": ("Video og tilbud · Lunsjpause med Maren",
+              "prelive:Før live|live:Under live (tilbud dag 1)|d1:9. des etter live (venter på opptak)|d1opptak:9. des med opptak|d2:10. des (dag 2)|closed:Stengt (fra 11. des)"),
 }
 MOCK_FORMS = """<script>/* preview only: render each empty form placeholder's field spec and route submits to the next preview */
 document.querySelectorAll('.bw [data-kajabi-form]').forEach(function(ph){
