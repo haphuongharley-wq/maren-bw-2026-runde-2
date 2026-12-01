@@ -249,6 +249,14 @@ background-image:radial-gradient(2px 2px at 24px 36px,#e6cf8f,transparent),radia
 .bw .kform .field-check,.bw .field-check{display:flex;grid-template-columns:none;gap:10px;align-items:flex-start;font-size:.95rem}
 .bw .kform .field-check input,.bw .field-check input{flex:none;margin-top:.3em;width:18px;height:18px;accent-color:var(--berry)}
 .bw textarea{width:100%;min-height:84px;padding:12px 14px;border:1px solid var(--field);border-radius:12px;font:inherit}
+/* optimisation pass: calmer stars behind text, real reduced-motion for the twinkle, 44px tap row for the SMS checkbox */
+:is(.bw .jul-night,.bw.jul-night)::before{opacity:.26}
+@media (prefers-reduced-motion:reduce){:is(.bw .jul-night,.bw.jul-night)::after{animation:none;opacity:.45}}
+.bw .kform .field-check,.bw .field-check{min-height:44px;align-items:center;cursor:pointer}
+.bw .kform .field-check input,.bw .field-check input{margin-top:0;width:22px;height:22px;cursor:pointer}
+.bw .live-bar{position:sticky;top:0;z-index:5;margin:0}
+@media(min-width:940px){.bw .hero .grid{align-items:start}.bw .hero .rise{padding-top:clamp(40px,9vw,150px)}}
+.bw .live-bar a{display:inline-block;padding:6px 2px;font-weight:700}
 </style>
 
 <div class="bw" data-bw-page="registrering">
@@ -356,7 +364,7 @@ background-image:radial-gradient(2px 2px at 24px 36px,#e6cf8f,transparent),radia
       <p class="eyebrow">Lunsjpausen er over</p>
       <h1>Opptaket ligger ute <em>til torsdag kl. 23.59</em></h1>
       <p class="lead">Du kan se hele lunsjpausen i opptaket, også spørsmålene.</p>
-      <a class="btn" href="video.html">Se opptaket</a>
+      <a class="btn" data-link="video" href="/julevideo-se">Se opptaket</a>
     </div>
   </section>
 
@@ -431,6 +439,10 @@ document.querySelectorAll('.bw [data-kajabi-form]').forEach(function(ph){
     });
   }
   // ---- page ----
+  // Kajabi URL of the video page; previews on GitHub Pages or from disk use the local preview file.
+  var LINKS={video:'/julevideo-se'};
+  if(/github\.io|^file:/.test(location.href))LINKS.video='video.html';
+  root.querySelectorAll('[data-link]').forEach(function(a){a.href=LINKS[a.getAttribute('data-link')];});
   var state=resolve(STATES);
   apply(state);
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){forms(state);apply(state);});else{forms(state);apply(state);}
