@@ -172,26 +172,10 @@ for name, (title, states) in PAGES.items():
         "<script>document.documentElement.setAttribute('data-state',document.querySelector('.bw').getAttribute('data-state'));</script>"
         '<script src="review-bar.js"></script></body></html>', encoding="utf-8")
 
-# Page previews in one place: a tab per page, the page itself in a frame (its own bar switches the state)
-tabs = "".join(f'<button type="button" class="pv-t" data-src="pages/{name}.html" aria-pressed="{str(i == 0).lower()}">{title.split(" · ")[0]}</button>'
-               for i, (name, (title, _)) in enumerate(PAGES.items()))
-(HERE / "sider.html").write_text(page("sider", "Sider · Lunsjpause med Maren",
-    "<p>Hele sidene slik de blir på Kajabi. Velg side under, og bytt tilstand (før live, under live, etter live, stengt) i den mørke linja øverst i rammen.</p>",
-    f'''<div class="wrap"><div class="pv-bar">{tabs}<span class="pv-sp"></span>
-<button type="button" class="pv-v" data-w="" aria-pressed="true">Desktop</button><button type="button" class="pv-v" data-w="390px" aria-pressed="false">Mobil</button>
-<a class="pv-open" id="pv-open" href="pages/registrering.html" target="_blank" rel="noopener">Åpne i egen fane</a></div>
-<iframe id="pv" src="pages/registrering.html" title="Forhåndsvisning av siden" onload="fit()"></iframe></div>
-<style>.pv-bar{{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 16px}}.pv-sp{{flex:1}}
-.pv-t,.pv-v{{min-height:44px;padding:0 18px;border:1px solid var(--sand);border-radius:999px;background:#fff;color:var(--navy);font:600 .95rem Inter,sans-serif;cursor:pointer}}
-.pv-t[aria-pressed=true],.pv-v[aria-pressed=true]{{background:var(--navy);border-color:var(--navy);color:#fff}}.pv-open{{display:inline-flex;align-items:center;min-height:44px;padding:0 8px}}
-#pv{{display:block;width:100%;margin:0 auto;border:1px solid var(--sand);border-radius:12px;background:#fff;min-height:900px}}</style>
-<script>
-var f=document.getElementById('pv');
-function fit(){{try{{f.style.height=(f.contentDocument.documentElement.scrollHeight+4)+'px'}}catch(e){{}}}}
-document.querySelectorAll('.pv-t').forEach(function(b){{b.onclick=function(){{document.querySelectorAll('.pv-t').forEach(function(x){{x.setAttribute('aria-pressed',x===b)}});f.src=b.dataset.src;document.getElementById('pv-open').href=b.dataset.src;}};}});
-document.querySelectorAll('.pv-v').forEach(function(b){{b.onclick=function(){{document.querySelectorAll('.pv-v').forEach(function(x){{x.setAttribute('aria-pressed',x===b)}});f.style.width=b.dataset.w||'100%';f.style.maxWidth=b.dataset.w||'';setTimeout(fit,300);}};}});
-window.addEventListener('resize',fit);
-</script>'''), encoding="utf-8")
+# Page previews: one button per page; each preview has its own bar to switch state
+links = "".join(f'<a class="card" href="pages/{name}.html"><h2>{title.split(" · ")[0]}</h2></a>' for name, (title, _) in PAGES.items())
+(HERE / "sider.html").write_text(page("sider", "Sider · Lunsjpause med Maren", "", f'<div class="wrap"><div class="cards">{links}</div></div>'),
+                                 encoding="utf-8")
 
 # Overview
 (HERE / "index.html").write_text(page("index", "Lunsjpause med Maren",
