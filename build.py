@@ -184,5 +184,6 @@ for name, (title, states) in PAGES.items():
     f'<a class="card" href="slides.html"><h2>Slides</h2><p>{count} slides med talenotater, og PowerPoint-filen til nedlasting.</p></a>'
     '<a class="card" href="sider.html"><h2>Sider</h2><p>Påmelding, takk-side og video- og tilbudsside, med nytt festlig juletema.</p></a>'
     '<a class="card" href="eposter.html"><h2>E-poster og SMS</h2><p>8 invitasjoner, 6 påminnelser, 6 salgs-e-poster og 4 SMS.</p></a>'
+    '<a class="card" href="emails/index.html"><h2>E-poster i HTML</h2><p>Slik e-postene ser ut, og Kajabi-utgaven til å lime inn (emails/kajabi/).</p></a>'
     '</div></div>'), encoding="utf-8")
 print("ok", n, "markers in docs,", count, "slides,", marks, "markers in notes")
