@@ -225,38 +225,55 @@ background-size:240px 240px;animation:jul-snow 26s linear infinite}
 :is(.bw .jul-night,.bw.jul-night) .card li{color:var(--ink)}
 /* /jul */
 
-/* festive (runde 2): Christmas and New Year. Evergreen night, Christmas red, warm gold; gold sparkles instead of falling snow */
-.bw{--navy:#1f4a3a;--navy-d:#163829;--deep:#123326;--deep-2:#1a4433;--night:#0b261c;--night-2:#174634;--berry:#b3262e;--berry-d:#921c24;--gold-l:#e6cf8f;--gold-xl:#f8eedb;--snow:#f3ead6;--mist:#d9e4dc;--slate:#4f5f57;--ink:#1d2b25}
-:is(.bw .jul-night,.bw.jul-night){background:radial-gradient(900px 480px at 85% -10%,rgba(179,38,46,.32),transparent 60%),radial-gradient(1000px 520px at 10% -15%,rgba(230,207,143,.22),transparent 62%),linear-gradient(180deg,var(--night-2),var(--night))!important;color:var(--snow)}
-:is(.bw .jul-night,.bw.jul-night)::after{animation:jul-twinkle 3.6s ease-in-out infinite alternate;opacity:.5;
-background-image:radial-gradient(2px 2px at 24px 36px,#e6cf8f,transparent),radial-gradient(1.6px 1.6px at 130px 90px,#fff,transparent),radial-gradient(2.4px 2.4px at 210px 160px,#e6cf8f,transparent),radial-gradient(1.8px 1.8px at 70px 200px,#d9545b,transparent),radial-gradient(1.2px 1.2px at 170px 30px,#fff,transparent);background-size:260px 260px}
-@keyframes jul-twinkle{from{opacity:.25}to{opacity:.7}}
-:is(.bw .jul-night,.bw.jul-night) .lead,:is(.bw .jul-night,.bw.jul-night) p{color:#dfe8e2}
-.bw .hero{background:radial-gradient(800px 460px at 92% -8%,rgba(179,38,46,.12),transparent 60%),radial-gradient(900px 520px at 0% 0%,var(--gold-xl),transparent 62%),linear-gradient(180deg,var(--bg),var(--cream))}
-.bw .btn,.bw .kform [type=submit],.bw form button{background:var(--berry);box-shadow:0 14px 30px -14px rgba(146,28,36,.85)}
-.bw .btn:hover,.bw .kform [type=submit]:hover,.bw form button:hover{background:var(--berry-d)}
-.bw .tag{background:var(--berry)}
-.bw .tag::before{background:var(--gold-l)}
-.bw .live-bar{background:var(--berry);color:#fff;text-align:center;padding:12px 20px;font-weight:600}
-.bw .live-bar a{color:#fff}
-.bw .three{display:grid;gap:20px;margin-top:32px}
+/* festive light (runde 2): Scandinavian Christmas and New Year. Ivory and cream, evergreen, champagne gold, a touch of berry.
+   Friendly evergreen buttons, no dark night sky, the photo has its own column instead of sitting on the form. */
+.bw{--pine:#2f5d4f;--pine-d:#244a3f;--ever:#23473c;--ivory:#fbf7f1;--cream:#f4ece0;--blush:#f8ece6;--berry:#a8434b;--champ:#b8955a;--champ-t:#7a5f2c;--champ-l:#ecdcb8;
+  --navy:var(--ever);--navy-d:#1b382f;--gold:var(--champ);--gold-t:var(--champ-t);--gold-l:var(--champ-l);--gold-d:var(--pine);--gold-dd:var(--pine-d);--bg:var(--ivory);--sand:#ebe1d2;--ink:#22302b;--slate:#55615b;
+  --sh-btn:0 12px 26px -14px rgba(36,74,63,.75)}
+.bw .btn,.bw .kform [type=submit]{background:var(--pine);box-shadow:var(--sh-btn);transition:background .2s,transform .2s}
+.bw .btn:hover,.bw .kform [type=submit]:hover{background:var(--pine-d);transform:translateY(-1px)}
+.bw .kform input:focus,.bw .kform textarea:focus{border-color:var(--pine);outline:3px solid rgba(184,149,90,.45);outline-offset:1px}
+.bw .kform input[type=checkbox]{accent-color:var(--pine)}
+.bw .fx-spark{background-color:var(--ivory);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220' viewBox='0 0 220 220'%3E%3Cg fill='%23b8955a'%3E%3Cpath d='M30 26l1.6 4.4 4.4 1.6-4.4 1.6-1.6 4.4-1.6-4.4-4.4-1.6 4.4-1.6z' opacity='.55'/%3E%3Cpath d='M160 60l1.2 3.4 3.4 1.2-3.4 1.2-1.2 3.4-1.2-3.4-3.4-1.2 3.4-1.2z' opacity='.45'/%3E%3Cpath d='M96 170l1.4 4 4 1.4-4 1.4-1.4 4-1.4-4-4-1.4 4-1.4z' opacity='.5'/%3E%3Ccircle cx='80' cy='70' r='1.4' opacity='.45'/%3E%3Ccircle cx='190' cy='150' r='1.2' opacity='.4'/%3E%3Ccircle cx='20' cy='130' r='1.1' opacity='.4'/%3E%3C/g%3E%3Ccircle cx='140' cy='110' r='1.6' fill='%23a8434b' opacity='.35'/%3E%3Ccircle cx='50' cy='200' r='1.3' fill='%23a8434b' opacity='.3'/%3E%3C/svg%3E");background-size:320px 320px}
+.bw .fx-cream{background-color:var(--cream);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220' viewBox='0 0 220 220'%3E%3Cg fill='%23b8955a'%3E%3Cpath d='M30 26l1.6 4.4 4.4 1.6-4.4 1.6-1.6 4.4-1.6-4.4-4.4-1.6 4.4-1.6z' opacity='.55'/%3E%3Cpath d='M160 60l1.2 3.4 3.4 1.2-3.4 1.2-1.2 3.4-1.2-3.4-3.4-1.2 3.4-1.2z' opacity='.45'/%3E%3Cpath d='M96 170l1.4 4 4 1.4-4 1.4-1.4 4-1.4-4-4-1.4 4-1.4z' opacity='.5'/%3E%3Ccircle cx='80' cy='70' r='1.4' opacity='.45'/%3E%3Ccircle cx='190' cy='150' r='1.2' opacity='.4'/%3E%3Ccircle cx='20' cy='130' r='1.1' opacity='.4'/%3E%3C/g%3E%3Ccircle cx='140' cy='110' r='1.6' fill='%23a8434b' opacity='.35'/%3E%3Ccircle cx='50' cy='200' r='1.3' fill='%23a8434b' opacity='.3'/%3E%3C/svg%3E");background-size:380px 380px}
+.bw .fx-hero{padding:clamp(32px,6vw,80px) 0 clamp(56px,8vw,104px)}
+.bw .fx-grid{display:grid;gap:28px;align-items:start}
+@media(min-width:940px){.bw .fx-grid{grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:72px}}
+.bw .fx-photo{position:relative;margin:0 auto;width:min(170px,46%)}
+@media(min-width:940px){.bw .fx-photo{width:100%;max-width:470px;margin:8px 0 0}}
+.bw .fx-photo .frame{position:relative;aspect-ratio:4/5;border-radius:999px 999px 28px 28px;overflow:hidden;background:var(--cream);box-shadow:0 0 0 10px var(--ivory),0 0 0 11px var(--champ-l),0 30px 60px -30px rgba(35,71,60,.45)}
+.bw .fx-photo .frame img{width:100%;height:100%;object-fit:cover;object-position:50% 18%}
+.bw .fx-photo::after{content:"";position:absolute;top:-18px;right:-26px;width:130px;height:86px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='120' viewBox='0 0 180 120' fill='none' stroke='%23b8955a' stroke-width='1.6' stroke-linecap='round'%3E%3Cpath d='M8 100C50 80 100 60 172 18'/%3E%3Cpath d='M30 90l-2 -14M30 90l10 12'/%3E%3Cpath d='M52 80l0 -14M52 80l12 12'/%3E%3Cpath d='M74 70l2 -14M74 70l13 12'/%3E%3Cpath d='M96 60l3 -14M96 60l13 12'/%3E%3Cpath d='M118 50l4 -14M118 50l13 12'/%3E%3Cpath d='M140 38l5 -14M140 38l12 12'/%3E%3Ccircle cx='60' cy='92' r='4' fill='%23a8434b' stroke='none'/%3E%3Ccircle cx='70' cy='97' r='3.4' fill='%23a8434b' stroke='none'/%3E%3Ccircle cx='64' cy='101' r='3' fill='%23c06a6f' stroke='none'/%3E%3C/svg%3E") no-repeat center/contain;transform:rotate(-6deg);pointer-events:none}
+@media(max-width:939px){.bw .fx-photo::after{width:84px;height:56px;top:-12px;right:-30px}}
+.bw .fx-photo figcaption{margin-top:16px;text-align:center;font-size:.92rem;line-height:1.4;color:var(--slate)}
+.bw .fx-photo figcaption b{display:block;font:600 1.15rem/1.3 var(--serif);color:var(--ever)}
+.bw .fx-main{max-width:560px}
+@media(max-width:939px){.bw .fx-main{margin:0 auto}}
+.bw .fx-tag{display:inline-flex;align-items:center;gap:10px;margin:0 0 18px;padding:8px 16px;border-radius:999px;background:#f2e6cd;color:#5b4720;font-size:.84rem;font-weight:600;line-height:1.35}
+.bw .fx-tag::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--berry);flex:none}
+.bw .fx-main h1{margin-bottom:.3em}
+.bw .fx-main .lead b{color:var(--ever)}
+.bw .fx-count{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px;margin:20px 0 26px;color:var(--slate);font-size:.95rem}
+.bw .fx-count span{display:inline-flex;align-items:baseline;gap:4px}
+.bw .fx-count b{font:600 1.5rem/1 var(--sans);color:var(--ever);font-variant-numeric:lining-nums tabular-nums}
+.bw .fx-main .signup{padding:clamp(22px,4vw,32px)}
+.bw .fx-main .signup h2{font-size:clamp(1.5rem,3vw,1.85rem);margin-bottom:16px}
+.bw .kform textarea{width:100%;min-height:72px;padding:12px 16px;border:1px solid var(--field);border-radius:12px;font:inherit;background:#fff}
+.bw .field-check{display:flex!important;grid-template-columns:none;gap:12px;align-items:center;min-height:44px;cursor:pointer;font-size:.95rem;font-weight:500!important}
+.bw .field-check input{flex:none;width:22px;height:22px;margin:0;cursor:pointer}
+.bw .live-bar{position:sticky;top:0;z-index:5;margin:0;padding:12px 20px;background:var(--ever);color:#fff;font-weight:500;text-align:center}
+.bw .live-bar::before{content:"";display:inline-block;vertical-align:1px;margin-right:10px;width:9px;height:9px;border-radius:50%;background:#e0676e;flex:none;box-shadow:0 0 0 4px rgba(224,103,110,.25)}
+.bw .live-bar a{color:var(--champ-l);font-weight:600}
+.bw .three{display:grid;gap:20px;margin-top:36px}
 @media(min-width:860px){.bw .three{grid-template-columns:repeat(3,1fr)}}
-.bw .three .card h3{margin-bottom:.3em}
-.bw .three .card .num{display:inline-flex;width:40px;height:40px;border-radius:50%;align-items:center;justify-content:center;background:var(--berry);color:#fff;font-weight:600;margin-bottom:14px}
+.bw .three .card{padding:28px}
+.bw .three .num{display:inline-flex;width:38px;height:38px;border-radius:50%;align-items:center;justify-content:center;background:#f2e6cd;color:#5b4720;font-weight:600;margin-bottom:14px}
 .bw .good{display:grid;gap:12px;margin-top:20px}
-.bw .good li{padding-left:28px;position:relative}
-.bw .good li::before{content:"";position:absolute;left:0;top:.55em;width:10px;height:10px;border-radius:50%;background:var(--berry)}
-.bw .kform .field-check,.bw .field-check{display:flex;grid-template-columns:none;gap:10px;align-items:flex-start;font-size:.95rem}
-.bw .kform .field-check input,.bw .field-check input{flex:none;margin-top:.3em;width:18px;height:18px;accent-color:var(--berry)}
-.bw textarea{width:100%;min-height:84px;padding:12px 14px;border:1px solid var(--field);border-radius:12px;font:inherit}
-/* optimisation pass: calmer stars behind text, real reduced-motion for the twinkle, 44px tap row for the SMS checkbox */
-:is(.bw .jul-night,.bw.jul-night)::before{opacity:.26}
-@media (prefers-reduced-motion:reduce){:is(.bw .jul-night,.bw.jul-night)::after{animation:none;opacity:.45}}
-.bw .kform .field-check,.bw .field-check{min-height:44px;align-items:center;cursor:pointer}
-.bw .kform .field-check input,.bw .field-check input{margin-top:0;width:22px;height:22px;cursor:pointer}
-.bw .live-bar{position:sticky;top:0;z-index:5;margin:0}
-@media(min-width:940px){.bw .hero .grid{align-items:start}.bw .hero .rise{padding-top:clamp(40px,9vw,150px)}}
-.bw .live-bar a{display:inline-block;padding:6px 2px;font-weight:700}
+.bw .good li{padding-left:26px;position:relative}
+.bw .good li::before{content:"";position:absolute;left:0;top:.6em;width:9px;height:9px;border-radius:50%;background:var(--champ)}
+.bw .fx-final{background:radial-gradient(700px 300px at 50% 0,var(--blush),transparent 70%),var(--cream)}
+.bw .fx-center{min-height:92vh;display:flex;align-items:center}
+.bw .jul-div{display:block;width:140px;height:16px;margin:0 auto 18px}
 </style>
 
 <div class="bw" data-bw-page="registrering">
@@ -264,35 +281,34 @@ background-image:radial-gradient(2px 2px at 24px 36px,#e6cf8f,transparent),radia
   <p class="live-bar" data-state-show="live">Vi er live nå. <a href="#skjema">Meld deg på</a>, så får du lenken med en gang.</p>
 
   <div data-state-show="pameldning live">
-    <header class="hero jul-night">
-      <div class="wrap grid">
-        <div class="rise">
-          <p class="tag">Gratis · onsdag 9. desember kl. 12.00 · 45 minutter</p>
+    <header class="fx-hero fx-spark">
+      <div class="wrap fx-grid">
+        <figure class="fx-photo">
+          <div class="frame"><img src="https://haphuongharley-wq.github.io/maren-bw-2026-review/pages/img/maren-portrett.jpg" alt="Maren Kvalvaag-Toven" width="900" height="1125" fetchpriority="high"></div>
+          <figcaption><b>Maren Kvalvaag-Toven</b>Familieterapeut og forfatter</figcaption>
+        </figure>
+        <div class="fx-main">
+          <p class="fx-tag">Gratis · onsdag 9. desember kl. 12.00 · 45 minutter</p>
           <h1>Lunsjpause <em>med Maren</em></h1>
           <p class="lead"><b>Ta med juleplanene dine. Gå ut med en kortere liste.</b> 45 minutter pusterom midt i desember, sammen med meg.</p>
-        </div>
-        <div class="hero-side">
-          <div class="hero-phw">
-            <figure class="hero-ph"><img src="https://haphuongharley-wq.github.io/maren-bw-2026-review/pages/img/maren-portrett.jpg" alt="Maren Kvalvaag-Toven" width="900" height="1125" fetchpriority="high"></figure>
-            <p class="hero-who"><b>Maren Kvalvaag-Toven</b>Familieterapeut og forfatter</p>
+          <p class="fx-count" data-countdown="live" data-state-show="pameldning" aria-label="Tid til vi starter">Vi starter om <span><b data-cd="d">0</b> dager</span><span><b data-cd="h">00</b> timer</span><span><b data-cd="m">00</b> min</span></p>
+          <div class="card signup" id="skjema">
+            <h2>Hold av plassen din</h2>
+            <div class="kform" data-kajabi-form="live">
+              <template data-preview-form data-next='{"pameldning":"takk.html?state=prelive","live":"takk.html?state=live"}'>
+                <form>
+                  <div class="field"><label for="bw-fn">Fornavn</label><input id="bw-fn" name="name" type="text" autocomplete="given-name" required></div>
+                  <div class="field"><label for="bw-em">E-post</label><input id="bw-em" name="email" type="email" autocomplete="email" required></div>
+                  <div class="field"><label for="bw-tel">Mobil</label><input id="bw-tel" name="phone" type="tel" autocomplete="tel" required></div>
+                  <label class="field field-check"><input type="checkbox" name="sms" checked> Ja, send meg påminnelser på SMS.</label>
+                  <div class="field"><label for="bw-q">Hva står øverst på juleplanene dine? <small>(valgfritt)</small></label><textarea id="bw-q" name="question" rows="2"></textarea></div>
+                  <button type="submit">Hold av lunsjpausen min</button>
+                </form>
+              </template>
+            </div>
+            <small class="help" data-help-for="tel">Du får en påminnelse på SMS før vi starter.</small>
+            <p class="micro">100 % gratis. Over 6 400 kvinner har fått hjelp av Maren.</p>
           </div>
-        <div class="card signup jul-sprig" id="skjema">
-          <h2>Hold av plassen din</h2>
-          <div class="kform" data-kajabi-form="live">
-            <template data-preview-form data-next='{"pameldning":"takk.html?state=prelive","live":"takk.html?state=live"}'>
-              <form>
-                <div class="field"><label for="bw-fn">Fornavn</label><input id="bw-fn" name="name" type="text" autocomplete="given-name" required></div>
-                <div class="field"><label for="bw-em">E-post</label><input id="bw-em" name="email" type="email" autocomplete="email" required></div>
-                <div class="field"><label for="bw-tel">Mobil</label><input id="bw-tel" name="phone" type="tel" autocomplete="tel" required></div>
-                <label class="field field-check"><input type="checkbox" name="sms" checked> Ja, send meg påminnelser på SMS.</label>
-                <div class="field"><label for="bw-q">Hva står øverst på juleplanene dine? <small>(valgfritt)</small></label><textarea id="bw-q" name="question"></textarea></div>
-                <button type="submit">Hold av lunsjpausen min</button>
-              </form>
-            </template>
-          </div>
-          <small class="help" data-help-for="tel">Du får en påminnelse på SMS før vi starter.</small>
-          <p class="micro">100 % gratis. Over 6 400 kvinner har fått hjelp av Maren.</p>
-        </div>
         </div>
       </div>
     </header>
@@ -312,9 +328,9 @@ background-image:radial-gradient(2px 2px at 24px 36px,#e6cf8f,transparent),radia
       </div>
     </section>
 
-    <section class="jul-night">
+    <section class="fx-cream">
       <div class="wrap">
-        <div class="narrow center"><span class="jul-div"></span><p class="eyebrow">45 minutter</p><h2>Dette gjør vi <em>sammen</em></h2></div>
+        <div class="narrow center"><p class="eyebrow">45 minutter</p><h2>Dette gjør vi <em>sammen</em></h2></div>
         <div class="three">
           <div class="card"><span class="num">1</span><h3>Stopp</h3><p>Vi puster sammen, så skuldrene får senke seg litt.</p></div>
           <div class="card"><span class="num">2</span><h3>Ni mønstre, ni sorter jul</h3><p>Jeg går gjennom de ulike flink pike-mønstrene. Du får ett julegrep for det mønsteret som styrer deg.</p></div>
@@ -323,7 +339,7 @@ background-image:radial-gradient(2px 2px at 24px 36px,#e6cf8f,transparent),radia
       </div>
     </section>
 
-    <section class="cream">
+    <section>
       <div class="wrap narrow">
         <h2>Spør meg om det <em>du lurer på</em></h2>
         <p class="lead">Skriv spørsmålet ditt i skjemaet, eller i chatten underveis. Spørsmålene som kommer inn på forhånd, svarer jeg på først.</p>
@@ -350,16 +366,15 @@ background-image:radial-gradient(2px 2px at 24px 36px,#e6cf8f,transparent),radia
       </div>
     </section>
 
-    <section class="final jul-night">
+    <section class="fx-final">
       <div class="wrap narrow center">
-        <span class="jul-div"></span>
         <h2>Denne jula skal du også <em>ha det bra og være til stede.</em></h2>
         <a class="btn" href="#skjema">Hold av lunsjpausen min</a>
       </div>
     </section>
   </div>
 
-  <section class="hero closed-s jul-night" data-state-show="etter">
+  <section class="fx-center fx-spark" data-state-show="etter">
     <div class="wrap narrow center">
       <p class="eyebrow">Lunsjpausen er over</p>
       <h1>Opptaket ligger ute <em>til torsdag kl. 23.59</em></h1>
@@ -368,7 +383,7 @@ background-image:radial-gradient(2px 2px at 24px 36px,#e6cf8f,transparent),radia
     </div>
   </section>
 
-  <section class="hero closed-s jul-night" data-state-show="closed">
+  <section class="fx-center fx-spark" data-state-show="closed">
     <div class="wrap narrow center">
       <h1>Påmeldingen er stengt</h1>
       <p class="lead">Takk for at du var innom. Jeg ønsker deg en fredelig jul.</p>
@@ -445,6 +460,7 @@ document.querySelectorAll('.bw [data-kajabi-form]').forEach(function(ph){
   root.querySelectorAll('[data-link]').forEach(function(a){a.href=LINKS[a.getAttribute('data-link')];});
   var state=resolve(STATES);
   apply(state);
+  countdowns({live:'2026-12-09T12:00'});
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){forms(state);apply(state);});else{forms(state);apply(state);}
 })();
 </script><script>document.documentElement.setAttribute('data-state',document.querySelector('.bw').getAttribute('data-state'));</script><script src="review-bar.js"></script></body></html>
