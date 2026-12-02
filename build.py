@@ -150,7 +150,7 @@ PAGES = {
     "takk": ("Takk for påmeldingen · Lunsjpause med Maren",
              "prelive:Før live|live:Under live|etter:Etter live (til 10. des)|closed:Stengt (fra 11. des)"),
     "video": ("Video og tilbud · Lunsjpause med Maren",
-              "prelive:Før live|live:Under live (tilbud dag 1)|d1:9. des etter live (venter på opptak)|d1opptak:9. des med opptak|d2:10. des (dag 2)|closed:Stengt (fra 11. des)"),
+              "prelive:Før live|live:Under live (checkout, dag 1)|d1:9. des etter live (checkout, venter på opptak)|d1opptak:9. des med opptak|d2:10. des (dag 2, venter på opptak)|d2opptak:10. des med opptak|closed:Stengt (fra 11. des)"),
 }
 MOCK_FORMS = """<script>/* preview only: render each empty form placeholder's field spec and route submits to the next preview */
 document.querySelectorAll('.bw [data-kajabi-form]').forEach(function(ph){

@@ -123,6 +123,21 @@ offer = rep(offer, '<p class="save">Du sparer <span data-price="save">6 993 kr</
             '<p class="save">Du sparer <span data-price="save">6 993 kr</span></p>\n            <p class="tomorrow" data-state-show="live d1">I morgen er prisen 8 997 kr.</p>')
 offer = rep(offer, '<span data-state-show="r1d1 r2d1">Dagens pris · stiger kl. 23.59</span><span data-state-show="r1d2 r2d2">Siste dag i denne runden · stenger kl. 23.59</span>',
             '<span data-state-show="live d1">Dagens pris · stiger kl. 23.59</span><span data-state-show="d2">Siste dag · stenger kl. 23.59</span>')
+offer = rep(offer, '          </div>\n          <div class="card price jul-sprig">', '''            <p class="co-note" data-rec="wait" hidden>Opptaket av lunsjpausen kommer i ettermiddag.</p>
+          </div>
+          <div class="co-sum" data-co hidden>
+            <h3>Dette får du</h3>
+            <ul class="ticks">
+              <li>12 uker med Stopp · Se · Velg, i ditt eget tempo</li>
+              <li>Enneagramtest, som gir deg skreddersydde videoer og coaching gjennom programmet</li>
+              <li>Eget fellesskap med de andre deltakerne</li>
+              <li>Gruppecoaching med Maren hver måned</li>
+              <li>Direktesending hver måned, med felles meditasjon</li>
+              <li>Ennea, en AI-assistent som er der døgnet rundt</li>
+              <li>Gave: Romjulskalenderen, 8 luker fra 25. desember til 1. januar</li>
+            </ul>
+          </div>
+          <div class="card price jul-sprig">''')
 offer = offer.replace('<section class="dark jul-night">', '<section class="dark jul-night fx-lights">').replace('<section class="dark final center jul-night">', '<section class="dark final center jul-night fx-lights">')
 VSL_POSTER = "https://haphuongharley-wq.github.io/maren-bw-2026-review/pages/video/julevideo-2026-poster.jpg"
 VSL_SRC = "https://haphuongharley-wq.github.io/maren-bw-2026-review/pages/video/julevideo-2026.mp4"
@@ -142,12 +157,15 @@ video_head = """<!--
     day 2 = 8 997 kr / 3 × 3 147 kr (offers 2151521903, 2151521946; Edpay 11525, 11528)
   STATES (switch by themselves, Oslo time):
     prelive  until Wed 9 Dec 11:59 (julevideo, countdown to the live, no prices)
-    live     12:00 to 12:44 (live link, day 1 offer open straight away)
-    d1       12:45 to 23:59 (day 1 price; the recording replaces the julevideo once CONFIG.recording.src is set,
-             until then «Opptaket kommer i ettermiddag»)
-    d2       Thu 10 Dec (day 2 price)      closed  from Fri 11 Dec
-  Sale days d1/d2 are video first: the offer opens on «Se tilbudet ↓», on #tilbud, or if this browser opened it before.
-  Preview: ?state=prelive|live|d1|d1opptak|d2|closed (d1opptak = d1 with the recording; previews use the julevideo as stand-in).
+    live     12:00 to 12:44 (live link, day 1 price)
+    d1       12:45 to 23:59 (day 1 price)      d2  Thu 10 Dec (day 2 price)      closed  from Fri 11 Dec
+  CHECKOUT VIEW: from 12:00 until the recording is uploaded, the page is a checkout: no video, title and
+  «Dette får du» on the left, price card and buy buttons on the right («Opptaket kommer i ettermiddag» after the live).
+  FULL VIEW: once the recording is there, the page is video first again (the recording, «Se tilbudet ↓», the whole offer).
+  RECORDING: the native Kajabi Video section placed AFTER this code section. Maren uploads the video there in the
+  page builder. While it is empty, it stays hidden on the live site. Once it holds a video, the script moves the player
+  into the page and switches to the full view. (CONFIG.recording.src still works as a fallback for an .mp4 link.)
+  Preview: ?state=prelive|live|d1|d1opptak|d2|d2opptak|closed (…opptak = with the recording; previews use the julevideo as stand-in).
 -->
 """
 video_body = f"""
@@ -201,6 +219,7 @@ video_body = f"""
 
 <script>
 (function(){{
+function run(){{ // runs once the page is parsed, so the native Kajabi sections below exist
   // ---- CONFIG ----
   var CONFIG={{
     // full/split: Kajabi offers BW 1 (2151521890, 2151521901) and BW 2 (2151521903, 2151521946)
@@ -228,29 +247,43 @@ video_body = f"""
   var END={{live:'2026-12-09T23:59',d1:'2026-12-09T23:59',d2:'2026-12-10T23:59'}},KEY='bw26-r2-offer-seen';
 """
 video_tail = """  // ---- page ----
-""" + RELOAD + """  var alias=preview==='d1opptak',state=alias?'d1':resolve(STATES);
-  apply(state);if(alias)root.setAttribute('data-state','d1opptak');
+""" + RELOAD + """  var am=/^(d1|d2)opptak$/.exec(preview||''),alias=!!am,state=alias?am[1]:resolve(STATES);
+  apply(state);if(alias)root.setAttribute('data-state',preview);
   if(/github\\.io|^file:/.test(location.href))CONFIG.reg='registrering.html';
   root.querySelectorAll('[data-link]').forEach(function(a){a.href=CONFIG[a.getAttribute('data-link')]||'#';});
   countdowns({live:'2026-12-09T12:00',end:END[state]});nextReload();
+  // Recording: the native Kajabi Video section after this code section. On the live site an empty one is hidden and a
+  // filled one is moved into the page. In the Kajabi page builder (an iframe) it is left alone so Maren can upload.
+  var kv=null,box=root.querySelector('[data-sale-video]'),v=box.querySelector('video');
+  if(window.self===window.top)[].forEach.call(document.querySelectorAll('[data-nova-role="player-wrapper"]'),function(w){
+    if(root.contains(w)||!(root.compareDocumentPosition(w)&4))return;
+    var sec=w.closest('[data-section-id]')||w.closest('section');
+    if(!kv&&w.querySelector('.wistia_embed,iframe,video')){kv=w.closest('[id^="block-"]')||w;box.style.aspectRatio='auto';box.appendChild(kv);}
+    if(sec&&!sec.contains(root))sec.style.display='none';
+  });
   var day={live:1,d1:1,d2:2}[state];
   if(!day)return;
   var P=CONFIG['day'+day];
   root.querySelectorAll('[data-price]').forEach(function(el){el.textContent=P[el.getAttribute('data-price')];});
   root.querySelectorAll('[data-buy]').forEach(function(a){var k=a.getAttribute('data-buy');a.href=P[k==='split'?'splitUrl':k];});
 
-  // Recording: from d1, once CONFIG.recording.src is set, it replaces the julevideo (previews: ?state=d1opptak)
-  var v=root.querySelector('[data-sale-video] video'),rec=CONFIG.recording.src||(alias?CONFIG.vsl.src:'');
+  var rec=kv||CONFIG.recording.src||(alias?CONFIG.vsl.src:'');
   function play(m){
-    var src=m==='rec'?rec:CONFIG.vsl.src,poster=m==='rec'?(CONFIG.recording.poster||CONFIG.vsl.poster):CONFIG.vsl.poster;
-    if(v.querySelector('source').src!==src){v.pause();v.querySelector('source').src=src;v.poster=poster;v.load();}
+    if(kv){kv.style.display=m==='rec'?'':'none';v.style.display=m==='rec'?'none':'';
+      if(m==='rec')v.pause();else(window._wq=window._wq||[]).push({id:'_all',onReady:function(x){x.pause();}});}
+    else{var src=m==='rec'?rec:CONFIG.vsl.src,poster=m==='rec'?(CONFIG.recording.poster||CONFIG.vsl.poster):CONFIG.vsl.poster;
+    if(v.querySelector('source').src!==src){v.pause();v.querySelector('source').src=src;v.poster=poster;v.load();}}
     root.querySelectorAll('[data-rec]').forEach(function(el){var k=el.getAttribute('data-rec');el.hidden=k==='wait'?!(state==='d1'&&!rec):k!==m;});
   }
   play(state!=='live'&&rec?'rec':'vsl');
   root.querySelectorAll('[data-vsl]').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();play('vsl');});});
 
-  // Video first: the offer opens on the button, on #tilbud, or if this browser opened it before. During the live it is open at once.
-  var gate=root.querySelector('[data-gate]'),sticky=root.querySelector('[data-sticky]'),hero=root.querySelector('[data-sale-hero]');
+  // Checkout view during the live and until the recording is there: no video, the offer open at once.
+  var co=state==='live'||!rec,gate=root.querySelector('[data-gate]'),sticky=root.querySelector('[data-sticky]'),hero=root.querySelector('[data-sale-hero]');
+  root.classList.toggle('co',co);
+  root.querySelectorAll('[data-co]').forEach(function(el){el.hidden=!co;});
+  if(co){hero.hidden=true;[].forEach.call(gate.children,function(x){if(x.id!=='bli-med'&&!x.querySelector('.quotes,.faq'))x.hidden=true;});hero=root.querySelector('#bli-med .card.price');}
+  // Full view, video first: the offer opens on the button, on #tilbud, or if this browser opened it before.
   var calm=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   function seen(){try{return localStorage.getItem(KEY)==='1';}catch(e){return false;}}
   function reveal(go){
@@ -260,13 +293,15 @@ video_tail = """  // ---- page ----
   }
   gate.hidden=true;
   if(location.hash==='#tilbud'||location.hash==='#bli-med')setTimeout(function(){reveal(true);},0);
-  else if(state==='live'||(!preview&&seen()))reveal(false);
+  else if(co||(!preview&&seen()))reveal(false);
   root.querySelectorAll('[data-reveal]').forEach(function(a){
     a.addEventListener('click',function(e){e.preventDefault();reveal(true);history.replaceState(null,'',location.search+'#tilbud');});
   });
   window.addEventListener('hashchange',function(){if(location.hash==='#tilbud')reveal(true);});
   function bar(){sticky.classList.toggle('show',!gate.hidden&&hero.getBoundingClientRect().bottom<0);}
   window.addEventListener('scroll',bar,{passive:true});bar();
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();
 })();
 </script>
 """
@@ -274,6 +309,21 @@ video_css_extra = EXTRA + """.bw .vhero .fx-count{justify-content:center;color:#
 .bw .price .tomorrow{margin:-4px 0 14px;font-size:.92rem;color:var(--slate)}
 .bw .vhero .line{margin:18px 0 22px}
 .bw .vhero .line a{color:var(--gold-l)}
+/* checkout view (.co): during the live and until the recording is uploaded */
+.bw .co-note{display:inline-block;margin:6px 0 0;padding:10px 16px;border-radius:var(--r-md);background:var(--gold-xl);color:var(--deep);font-weight:600;font-size:.95rem}
+.bw.co #bli-med{padding:clamp(36px,5vw,64px) 0 clamp(40px,5vw,72px)}
+.bw.co #bli-med>.wrap{display:flex;flex-direction:column;gap:28px}
+.bw.co #bli-med .narrow{max-width:none;margin:0;text-align:left}
+.bw.co #bli-med .narrow .eyebrow::after{display:none}
+.bw.co #bli-med .card.price{width:100%;margin:0 auto;order:1}
+.bw.co #bli-med .co-sum{order:2}
+.bw .co-sum h3{margin:0 0 16px}
+.bw .co-sum .ticks{margin:0;padding:0;list-style:none}
+@media(min-width:900px){
+  .bw.co #bli-med>.wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(360px,480px);grid-template-rows:auto 1fr;column-gap:56px;row-gap:24px;align-items:start}
+  .bw.co #bli-med .narrow,.bw.co #bli-med .co-sum{grid-column:1}
+  .bw.co #bli-med .card.price{grid-column:2;grid-row:1 / span 2;position:sticky;top:24px;margin:0}
+}
 """
 (R2/"video.html").write_text(video_head + css + video_css_extra + "</style>\n" + video_body + helpers + video_tail)
 print("ok")
