@@ -23,8 +23,8 @@ mb.CSS += f".lights{{position:absolute;left:0;right:0;top:0;height:34px;backgrou
 lights = "<div class='lights'></div>"
 
 BANNERS = {
-    "lunsjpause": ("Gratis · onsdag 9. desember kl. 12.00", "Lunsjpause <em>med Maren</em>", "maren-portrett.jpg"),
-    "pameldt": ("Du er påmeldt", "Vi ses onsdag <em>kl. 12.00</em>", "maren-stol.jpg"),
+    "lunsjpause": ("Gratis · tirsdag 8. desember kl. 12.00", "Lunsjpause <em>med Maren</em>", "maren-portrett.jpg"),
+    "pameldt": ("Du er påmeldt", "Vi ses tirsdag <em>kl. 12.00</em>", "maren-stol.jpg"),
 }
 
 if __name__ == "__main__":

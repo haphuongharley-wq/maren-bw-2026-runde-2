@@ -1,4 +1,4 @@
-"""Build the public review site for round 2 of Maren's Christmas campaign («Lunsjpause med Maren», 9 December).
+"""Build the public review site for round 2 of Maren's Christmas campaign («Lunsjpause med Maren», 8 December).
 
 Run: python3.12 build.py   (needs markdown, python-pptx and Pillow; Keynote renders the slide images)
 Reads  ~/maren-project/copy/09-black-week-christmas/no/runde-2-live/*.md
@@ -122,7 +122,7 @@ def doc(slug, src, title, intro, toc=True):
 
 
 n = doc("kjoreplan", SCRIPT_MD.read_text(encoding="utf-8"), "Kjøreplan · Lunsjpause med Maren",
-        "Onsdag 9. desember kl. 12.00 til 12.45. <mark>Gult</mark> betyr at Maren må bekrefte eller velge noe.")
+        "Tirsdag 8. desember kl. 12.00 til 12.45. <mark>Gult</mark> betyr at Maren må bekrefte eller velge noe.")
 emails_md = (SCRIPT_MD.parent / "03-eposter-no.md").read_text(encoding="utf-8")
 n += doc("sms", emails_md[emails_md.index("## 4. SMS"):].replace("## 4. SMS", "", 1), "SMS · Lunsjpause med Maren",
          "Fire SMS, bare til påmeldte som har krysset av for SMS: tre før lunsjpausen og én etter.", toc=False)
@@ -179,7 +179,7 @@ links = "".join(f'<a class="card" href="pages/{name}.html"><h2>{title.split(" ·
 
 # Overview
 (HERE / "index.html").write_text(page("index", "Lunsjpause med Maren",
-    "<p>Direktesending onsdag 9. desember kl. 12.00 til 12.45. Her ligger kjøreplanen, slidene, sidene og e-postene til godkjenning.</p>",
+    "<p>Direktesending tirsdag 8. desember kl. 12.00 til 12.45. Her ligger kjøreplanen, slidene, sidene og e-postene til godkjenning.</p>",
     '<div class="wrap"><div class="cards">'
     '<a class="card" href="kjoreplan.html"><h2>Kjøreplan</h2><p>Stikkord minutt for minutt, frø om kurset, forberedte svar og teamets oppgaver.</p></a>'
     f'<a class="card" href="slides.html"><h2>Slides</h2><p>{count} slides med talenotater, og PowerPoint-filen til nedlasting.</p></a>'

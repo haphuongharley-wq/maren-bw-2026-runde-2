@@ -44,11 +44,11 @@ LINKS = {
 EXTERNAL = {"LIVE-LENKE"}
 UTM = "utm_source=kajabi&utm_medium=email&utm_campaign=bw-jul-2026-r2&utm_content="
 GCAL = ("https://calendar.google.com/calendar/render?action=TEMPLATE&text=" + urllib.parse.quote("Lunsjpause med Maren")
-        + "&dates=20261209T110000Z/20261209T114500Z&details=" + urllib.parse.quote("Lenken til lunsjpausen ligger i e-posten fra Maren.")
+        + "&dates=20261208T110000Z/20261208T114500Z&details=" + urllib.parse.quote("Lenken til lunsjpausen ligger i e-posten fra Maren.")
         + "&ctz=Europe/Oslo")
 ICS = "https://haphuongharley-wq.github.io/maren-bw-2026-runde-2/emails/lunsjpause-med-maren.ics"
-FLOWS = {"I": ("Invitasjoner", "Ikke påmeldt (hele listen, uten påmeldte til webinaret onsdag)", "lunsjpause.png", "Lunsjpause med Maren, onsdag 9. desember kl. 12.00"),
-         "R": ("Påminnelser", "Påmeldt, også de som har kjøpt", "pameldt.png", "Du er påmeldt. Vi ses onsdag kl. 12.00"),
+FLOWS = {"I": ("Invitasjoner", "Ikke påmeldt (hele listen, uten påmeldte til webinaret onsdag)", "lunsjpause.png", "Lunsjpause med Maren, tirsdag 8. desember kl. 12.00"),
+         "R": ("Påminnelser", "Påmeldt, også de som har kjøpt", "pameldt.png", "Du er påmeldt. Vi ses tirsdag kl. 12.00"),
          "S": ("Salg etter lunsjpausen", "Påmeldt, ikke kjøpt", "salg.png", "Julepris på Fra stress til ro, med Romjulskalenderen i gave")}
 OPTOUT = {"I", "S"}  # sales and invitation emails get the «stop these emails» line, as in round 1
 FILL = re.compile(r"\[(SPØRSMÅL[^\]]*|MM)\]")  # placeholders the team fills in when sending
@@ -251,8 +251,8 @@ textarea{height:90px}button{min-height:44px;padding:0 16px;border:0;border-radiu
 
 
 ICS_TEXT = "\r\n".join(["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Det lille pusterommet//Lunsjpause//NO", "BEGIN:VEVENT",
-                        "UID:lunsjpause-2026-12-09@detlillepusterommet.no", "DTSTAMP:20261202T000000Z", "DTSTART:20261209T110000Z",
-                        "DTEND:20261209T114500Z", "SUMMARY:Lunsjpause med Maren",
+                        "UID:lunsjpause-2026-12-08@detlillepusterommet.no", "DTSTAMP:20261202T000000Z", "DTSTART:20261208T110000Z",
+                        "DTEND:20261208T114500Z", "SUMMARY:Lunsjpause med Maren",
                         "DESCRIPTION:Lenken til lunsjpausen ligger i e-posten fra Maren.", "END:VEVENT", "END:VCALENDAR", ""])
 
 

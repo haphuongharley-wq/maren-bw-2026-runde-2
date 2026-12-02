@@ -355,7 +355,7 @@ background-size:240px 240px;animation:jul-snow 26s linear infinite}
     <section class="vhero dark jul-night fx-lights">
       <div class="wrap">
         <div class="qa">
-          <p><b>Lunsjpause med Maren</b> onsdag kl. 12.00. 45 minutter live, gratis.</p>
+          <p><b>Lunsjpause med Maren</b> tirsdag kl. 12.00. 45 minutter live, gratis.</p>
           <a href="#" data-link="reg">Hold av lunsjpausen min</a>
         </div>
         <p class="fx-count center" data-countdown="live" aria-label="Tid til lunsjpausen">Vi starter om <span><b data-cd="d">0</b> dager</span><span><b data-cd="h">00</b> timer</span><span><b data-cd="m">00</b> min</span></p>
@@ -549,12 +549,12 @@ function run(){ // runs once the page is parsed, so the native Kajabi sections b
   var PAGE='video';
   var STATES=[
     {name:'prelive'},
-    {name:'live',from:'2026-12-09T12:00'},
-    {name:'d1',from:'2026-12-09T12:45'},
-    {name:'d2',from:'2026-12-10T00:00'},
-    {name:'closed',from:'2026-12-11T00:00'}
+    {name:'live',from:'2026-12-08T12:00'},
+    {name:'d1',from:'2026-12-08T12:45'},
+    {name:'d2',from:'2026-12-09T00:00'},
+    {name:'closed',from:'2026-12-10T00:00'}
   ];
-  var END={live:'2026-12-09T23:59',d1:'2026-12-09T23:59',d2:'2026-12-10T23:59'},KEY='bw26-r2-offer-seen';
+  var END={live:'2026-12-08T23:59',d1:'2026-12-08T23:59',d2:'2026-12-09T23:59'},KEY='bw26-r2-offer-seen';
   // ---- base helpers (same in all four snippets) ----
   var root=document.querySelector('.bw[data-bw-page="'+PAGE+'"]');if(!root)return;
   var TZ='Europe/Oslo',q=new URLSearchParams(location.search),preview=q.get('state'),now=Date.now();
@@ -610,7 +610,7 @@ function run(){ // runs once the page is parsed, so the native Kajabi sections b
   apply(state);if(alias)root.setAttribute('data-state',preview);
   if(/github\.io|^file:/.test(location.href))CONFIG.reg='registrering.html';
   root.querySelectorAll('[data-link]').forEach(function(a){a.href=CONFIG[a.getAttribute('data-link')]||'#';});
-  countdowns({live:'2026-12-09T12:00',end:END[state]});nextReload();
+  countdowns({live:'2026-12-08T12:00',end:END[state]});nextReload();
   // Recording: the native Kajabi Video section after this code section. On the live site an empty one is hidden and a
   // filled one is moved into the page. In the Kajabi page builder (an iframe) it is left alone so Maren can upload.
   var kv=null,box=root.querySelector('[data-sale-video]'),v=box.querySelector('video');

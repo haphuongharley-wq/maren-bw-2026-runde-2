@@ -17,10 +17,10 @@ RELOAD = """  // Reload at the next state change (within a day), so an open tab 
   }
 """
 GCAL = """  function cal(){ // Google Calendar link and an .ics file for the live session (12.00 to 12.45)
-    var s=at('2026-12-09T12:00'),e=at('2026-12-09T12:45');function f(ms){return new Date(ms).toISOString().replace(/[-:]/g,'').slice(0,15)+'Z';}
+    var s=at('2026-12-08T12:00'),e=at('2026-12-08T12:45');function f(ms){return new Date(ms).toISOString().replace(/[-:]/g,'').slice(0,15)+'Z';}
     var t='Lunsjpause med Maren',d='Lenken til lunsjpausen ligger i e-posten fra Maren.';
     root.querySelectorAll('[data-gcal]').forEach(function(a){a.href='https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent(t)+'&dates='+f(s)+'/'+f(e)+'&details='+encodeURIComponent(d)+'&ctz=Europe/Oslo';a.target='_blank';a.rel='noopener';});
-    var ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Det lille pusterommet//Lunsjpause//NO','BEGIN:VEVENT','UID:lunsjpause-2026-12-09@detlillepusterommet.no','DTSTAMP:'+f(Date.now()),'DTSTART:'+f(s),'DTEND:'+f(e),'SUMMARY:'+t,'DESCRIPTION:'+d,'END:VEVENT','END:VCALENDAR'].join('\\r\\n');
+    var ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Det lille pusterommet//Lunsjpause//NO','BEGIN:VEVENT','UID:lunsjpause-2026-12-08@detlillepusterommet.no','DTSTAMP:'+f(Date.now()),'DTSTART:'+f(s),'DTEND:'+f(e),'SUMMARY:'+t,'DESCRIPTION:'+d,'END:VEVENT','END:VCALENDAR'].join('\\r\\n');
     root.querySelectorAll('[data-ics]').forEach(function(a){a.href='data:text/calendar;charset=utf-8,'+encodeURIComponent(ics);a.download='lunsjpause-med-maren.ics';});
   }
 """
@@ -46,10 +46,10 @@ takk_body = """
       <div class="card rise jul-sprig">
         <div data-state-show="prelive">
           <p class="eyebrow">Du er påmeldt</p>
-          <h1>Vi ses <em>onsdag kl. 12.00</em></h1>
+          <h1>Vi ses <em>tirsdag kl. 12.00</em></h1>
           <p class="lead">Lenken til lunsjpausen ligger i e-posten jeg nettopp sendte deg. Finner du den ikke, så sjekk Reklame eller Søppelpost.</p>
           <p class="fx-btns"><a class="btn navy" href="#" data-gcal>Legg i Google Kalender</a> <a class="btn ghost" href="#" data-ics>Apple og Outlook</a></p>
-          <h2>Én ting før onsdag</h2>
+          <h2>Én ting før tirsdag</h2>
           <p>Skriv ned alt som står på juleplanene dine. Også det ingen har bedt deg om. Vi skal bruke lista i lunsjpausen.</p>
           <h3>Vil du ha en forsmak?</h3>
           <p>Se julevideoen min, 20 minutter. Du trenger ikke, men den er der hvis du vil.</p>
@@ -63,7 +63,7 @@ takk_body = """
         </div>
         <div data-state-show="etter" hidden>
           <p class="eyebrow">Lunsjpausen er over</p>
-          <h1>Opptaket kommer i ettermiddag <em>og ligger ute til torsdag kl. 23.59</em></h1>
+          <h1>Opptaket kommer i ettermiddag <em>og ligger ute til onsdag kl. 23.59</em></h1>
           <p class="lead">Du kan se hele lunsjpausen i opptaket, også spørsmålene.</p>
           <p><a class="btn" href="#" data-link="video">Se opptaket</a></p>
         </div>
@@ -73,7 +73,7 @@ takk_body = """
         </div>
         <div class="bye">
           <img src="https://haphuongharley-wq.github.io/maren-bw-2026-review/pages/img/maren-portrett-128.jpg" alt="Maren Kvalvaag-Toven" width="64" height="64" loading="lazy">
-          <div><p data-state-show="prelive">Vi snakkes onsdag,</p><p class="sig">Klem fra Maren</p></div>
+          <div><p data-state-show="prelive">Vi snakkes tirsdag,</p><p class="sig">Klem fra Maren</p></div>
         </div>
       </div>
     </div>
@@ -91,9 +91,9 @@ takk_body = """
   var PAGE='takk';
   var STATES=[
     {name:'prelive'},
-    {name:'live',from:'2026-12-09T12:00'},
-    {name:'etter',from:'2026-12-09T12:45'},
-    {name:'closed',from:'2026-12-11T00:00'}
+    {name:'live',from:'2026-12-08T12:00'},
+    {name:'etter',from:'2026-12-08T12:45'},
+    {name:'closed',from:'2026-12-10T00:00'}
   ];
 """
 takk_tail = """  // ---- page ----
@@ -177,7 +177,7 @@ video_body = f"""
     <section class="vhero dark jul-night fx-lights">
       <div class="wrap">
         <div class="qa">
-          <p><b>Lunsjpause med Maren</b> onsdag kl. 12.00. 45 minutter live, gratis.</p>
+          <p><b>Lunsjpause med Maren</b> tirsdag kl. 12.00. 45 minutter live, gratis.</p>
           <a href="#" data-link="reg">Hold av lunsjpausen min</a>
         </div>
         <p class="fx-count center" data-countdown="live" aria-label="Tid til lunsjpausen">Vi starter om <span><b data-cd="d">0</b> dager</span><span><b data-cd="h">00</b> timer</span><span><b data-cd="m">00</b> min</span></p>
@@ -238,19 +238,19 @@ function run(){{ // runs once the page is parsed, so the native Kajabi sections 
   var PAGE='video';
   var STATES=[
     {{name:'prelive'}},
-    {{name:'live',from:'2026-12-09T12:00'}},
-    {{name:'d1',from:'2026-12-09T12:45'}},
-    {{name:'d2',from:'2026-12-10T00:00'}},
-    {{name:'closed',from:'2026-12-11T00:00'}}
+    {{name:'live',from:'2026-12-08T12:00'}},
+    {{name:'d1',from:'2026-12-08T12:45'}},
+    {{name:'d2',from:'2026-12-09T00:00'}},
+    {{name:'closed',from:'2026-12-10T00:00'}}
   ];
-  var END={{live:'2026-12-09T23:59',d1:'2026-12-09T23:59',d2:'2026-12-10T23:59'}},KEY='bw26-r2-offer-seen';
+  var END={{live:'2026-12-08T23:59',d1:'2026-12-08T23:59',d2:'2026-12-09T23:59'}},KEY='bw26-r2-offer-seen';
 """
 video_tail = """  // ---- page ----
 """ + RELOAD + """  var am=/^(d1|d2)opptak$/.exec(preview||''),alias=!!am,state=alias?am[1]:resolve(STATES);
   apply(state);if(alias)root.setAttribute('data-state',preview);
   if(/github\\.io|^file:/.test(location.href))CONFIG.reg='registrering.html';
   root.querySelectorAll('[data-link]').forEach(function(a){a.href=CONFIG[a.getAttribute('data-link')]||'#';});
-  countdowns({live:'2026-12-09T12:00',end:END[state]});nextReload();
+  countdowns({live:'2026-12-08T12:00',end:END[state]});nextReload();
   // Recording: the native Kajabi Video section after this code section. On the live site an empty one is hidden and a
   // filled one is moved into the page. In the Kajabi page builder (an iframe) it is left alone so Maren can upload.
   var kv=null,box=root.querySelector('[data-sale-video]'),v=box.querySelector('video');

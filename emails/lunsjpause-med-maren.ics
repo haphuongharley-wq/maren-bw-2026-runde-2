@@ -2,10 +2,10 @@ BEGIN:VCALENDAR
 VERSION:2.0
 PRODID:-//Det lille pusterommet//Lunsjpause//NO
 BEGIN:VEVENT
-UID:lunsjpause-2026-12-09@detlillepusterommet.no
+UID:lunsjpause-2026-12-08@detlillepusterommet.no
 DTSTAMP:20261202T000000Z
-DTSTART:20261209T110000Z
-DTEND:20261209T114500Z
+DTSTART:20261208T110000Z
+DTEND:20261208T114500Z
 SUMMARY:Lunsjpause med Maren
 DESCRIPTION:Lenken til lunsjpausen ligger i e-posten fra Maren.
 END:VEVENT

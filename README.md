@@ -1,6 +1,6 @@
 # Maren · Jul 2026 · runde 2
 
-Round 2 of Det lille pusterommet's Christmas campaign: the live session «Lunsjpause med Maren» (Wednesday 9 December, 12.00 to 12.45) and the two sale days after it. Everything for the round lives here and is published on GitHub Pages for review.
+Round 2 of Det lille pusterommet's Christmas campaign: the live session «Lunsjpause med Maren» (Tuesday 8 December, 12.00 to 12.45) and the two sale days after it. Everything for the round lives here and is published on GitHub Pages for review.
 
 | Path | What | Built by |
 |---|---|---|

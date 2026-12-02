@@ -278,7 +278,7 @@ background-size:240px 240px;animation:jul-snow 26s linear infinite}
           <figcaption><b>Maren Kvalvaag-Toven</b>Familieterapeut og forfatter</figcaption>
         </figure>
         <div class="fx-main">
-          <p class="tag">Gratis · onsdag 9. desember kl. 12.00 · 45 minutter</p>
+          <p class="tag">Gratis · tirsdag 8. desember kl. 12.00 · 45 minutter</p>
           <h1>Lunsjpause <em>med Maren</em></h1>
           <p class="lead"><b>Ta med juleplanene dine. Gå ut med en kortere liste.</b> 45 minutter pusterom midt i desember, sammen med meg.</p>
           <p class="fx-count" data-countdown="live" data-state-show="pameldning" aria-label="Tid til vi starter">Vi starter om <span><b data-cd="d">0</b> dager</span><span><b data-cd="h">00</b> timer</span><span><b data-cd="m">00</b> min</span></p>
@@ -368,7 +368,7 @@ background-size:240px 240px;animation:jul-snow 26s linear infinite}
   <section class="hero closed-s jul-night fx-lights" data-state-show="etter">
     <div class="wrap narrow center">
       <p class="eyebrow">Lunsjpausen er over</p>
-      <h1>Opptaket kommer i ettermiddag <em>og ligger ute til torsdag kl. 23.59</em></h1>
+      <h1>Opptaket kommer i ettermiddag <em>og ligger ute til onsdag kl. 23.59</em></h1>
       <p class="lead">Du kan se hele lunsjpausen i opptaket, også spørsmålene.</p>
       <a class="btn" data-link="video" href="/julevideo-se">Se opptaket</a>
     </div>
@@ -397,9 +397,9 @@ document.querySelectorAll('.bw [data-kajabi-form]').forEach(function(ph){
   var PAGE='registrering';
   var STATES=[
     {name:'pameldning'},
-    {name:'live',from:'2026-12-09T12:00'},
-    {name:'etter',from:'2026-12-09T12:45'},
-    {name:'closed',from:'2026-12-11T00:00'}
+    {name:'live',from:'2026-12-08T12:00'},
+    {name:'etter',from:'2026-12-08T12:45'},
+    {name:'closed',from:'2026-12-10T00:00'}
   ];
   // ---- base helpers (same in all four snippets) ----
   var root=document.querySelector('.bw[data-bw-page="'+PAGE+'"]');if(!root)return;
@@ -451,7 +451,7 @@ document.querySelectorAll('.bw [data-kajabi-form]').forEach(function(ph){
   root.querySelectorAll('[data-link]').forEach(function(a){a.href=LINKS[a.getAttribute('data-link')];});
   var state=resolve(STATES);
   apply(state);
-  countdowns({live:'2026-12-09T12:00'});
+  countdowns({live:'2026-12-08T12:00'});
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){forms(state);apply(state);});else{forms(state);apply(state);}
 })();
 </script><script>document.documentElement.setAttribute('data-state',document.querySelector('.bw').getAttribute('data-state'));</script><script src="review-bar.js"></script></body></html>
