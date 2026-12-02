@@ -347,7 +347,7 @@ document.querySelectorAll('.bw [data-kajabi-form]').forEach(function(ph){
     var s=at('2026-12-08T12:00'),e=at('2026-12-08T12:45');function f(ms){return new Date(ms).toISOString().replace(/[-:]/g,'').slice(0,15)+'Z';}
     var t='Lunsjpause med Maren',d='Lenken til lunsjpausen ligger i e-posten fra Maren.';
     root.querySelectorAll('[data-gcal]').forEach(function(a){a.href='https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent(t)+'&dates='+f(s)+'/'+f(e)+'&details='+encodeURIComponent(d)+'&ctz=Europe/Oslo';a.target='_blank';a.rel='noopener';});
-    var ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Det lille pusterommet//Lunsjpause//NO','BEGIN:VEVENT','UID:lunsjpause-2026-12-08@detlillepusterommet.no','DTSTAMP:'+f(Date.now()),'DTSTART:'+f(s),'DTEND:'+f(e),'SUMMARY:'+t,'DESCRIPTION:'+d,'END:VEVENT','END:VCALENDAR'].join('\r\n');
+    var ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Det lille pusterommet//Lunsjpause//NO','BEGIN:VEVENT','UID:lunsjpause-2026-12-08@detlillepusterommet.no','DTSTAMP:'+f(Date.now()),'DTSTART:'+f(s),'DTEND:'+f(e),'SUMMARY:'+t,'DESCRIPTION:'+d,'END:VEVENT','END:VCALENDAR'].join(String.fromCharCode(13,10));
     root.querySelectorAll('[data-ics]').forEach(function(a){a.href='data:text/calendar;charset=utf-8,'+encodeURIComponent(ics);a.download='lunsjpause-med-maren.ics';});
   }
   // Reload at the next state change (within a day), so an open tab follows the schedule. Never while a video plays.
