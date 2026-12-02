@@ -63,7 +63,7 @@ takk_body = """
         </div>
         <div data-state-show="etter" hidden>
           <p class="eyebrow">Lunsjpausen er over</p>
-          <h1>Opptaket ligger ute <em>til torsdag kl. 23.59</em></h1>
+          <h1>Opptaket kommer i ettermiddag <em>og ligger ute til torsdag kl. 23.59</em></h1>
           <p class="lead">Du kan se hele lunsjpausen i opptaket, også spørsmålene.</p>
           <p><a class="btn" href="#" data-link="video">Se opptaket</a></p>
         </div>
@@ -204,8 +204,7 @@ video_body = f"""
       </div>
     </section>
 
-{offer}  </div>
-
+{offer}
   <!-- CLOSED -->
   <section class="shut jul-night fx-lights" data-state-show="closed" hidden>
     <div class="wrap narrow center">
@@ -309,6 +308,7 @@ video_css_extra = EXTRA + """.bw .vhero .fx-count{justify-content:center;color:#
 .bw .price .tomorrow{margin:-4px 0 14px;font-size:.92rem;color:var(--slate)}
 .bw .vhero .line{margin:18px 0 22px}
 .bw .vhero .line a{color:var(--gold-l)}
+.bw[data-bw-page="video"]:not([data-state]){visibility:hidden;min-height:100vh}
 /* checkout view (.co): during the live and until the recording is uploaded */
 .bw .co-note{display:inline-block;margin:6px 0 0;padding:10px 16px;border-radius:var(--r-md);background:var(--gold-xl);color:var(--deep);font-weight:600;font-size:.95rem}
 .bw.co #bli-med{padding:clamp(36px,5vw,64px) 0 clamp(40px,5vw,72px)}
