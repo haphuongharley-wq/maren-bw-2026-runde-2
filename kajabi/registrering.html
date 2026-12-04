@@ -10,7 +10,7 @@
 
   NATIVE KAJABI FORM: add one Form section DIRECTLY AFTER this code section.
     "BW26 R2 Live": Fornavn (name, required), E-post (required), Mobil (custom phone field, required),
-    checkbox "Ja, send meg påminnelser på SMS.", text field "Hva står øverst på juleplanene dine?" (optional).
+    text field "Hva står øverst på juleplanene dine?" (optional).
     Tag: bw26-r2-live. Redirect after submit: the TAKK page URL. Automation on submit sends e-mail R0.
   The script moves the form into the [data-kajabi-form] placeholder and hides the emptied section.
 -->
@@ -285,7 +285,6 @@ background-size:240px 240px;animation:jul-snow 26s linear infinite}
                   <div class="field"><label for="bw-fn">Fornavn</label><input id="bw-fn" name="name" type="text" autocomplete="given-name" required></div>
                   <div class="field"><label for="bw-em">E-post</label><input id="bw-em" name="email" type="email" autocomplete="email" required></div>
                   <div class="field"><label for="bw-tel">Mobil</label><input id="bw-tel" name="phone" type="tel" autocomplete="tel" required></div>
-                  <label class="field field-check"><input type="checkbox" name="sms"> Ja, send meg påminnelser på SMS.</label>
                   <div class="field"><label for="bw-q">Hva står øverst på juleplanene dine? <small>(valgfritt)</small></label><textarea id="bw-q" name="question" rows="2"></textarea></div>
                   <button type="submit">Hold av lunsjpausen min</button>
                 </form>
