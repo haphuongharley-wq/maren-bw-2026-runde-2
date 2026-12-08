@@ -550,7 +550,7 @@ function run(){ // runs once the page is parsed, so the native Kajabi sections b
   var STATES=[
     {name:'prelive'},
     {name:'live',from:'2026-12-08T12:00'},
-    {name:'d1',from:'2026-12-08T12:45'},
+    {name:'d1',from:'2026-12-08T13:30'},
     {name:'d2',from:'2026-12-09T00:00'},
     {name:'closed',from:'2026-12-10T00:00'}
   ];
@@ -607,7 +607,7 @@ function run(){ // runs once the page is parsed, so the native Kajabi sections b
     setTimeout(function(){var v=root.querySelector('video');if(v&&!v.paused&&!v.ended)v.addEventListener('pause',function(){location.reload();},{once:true});else location.reload();},at(n.from)-now+1500);
   }
   var am=/^(d1|d2)opptak$/.exec(preview||''),alias=!!am,state=alias?am[1]:resolve(STATES);
-  apply(state);if(alias)root.setAttribute('data-state',preview);
+  apply(state);if(alias)root.setAttribute('data-state',preview);if(state==='live'&&!preview){var hideLive=function(){root.querySelectorAll('.live-bar,.qa').forEach(function(el){el.hidden=true;});},t45=at('2026-12-08T12:45')-now;if(t45<=0)hideLive();else setTimeout(hideLive,t45);}
   if(/github\.io|^file:/.test(location.href))CONFIG.reg='registrering.html';
   root.querySelectorAll('[data-link]').forEach(function(a){a.href=CONFIG[a.getAttribute('data-link')]||'#';});
   countdowns({live:'2026-12-08T12:00',end:END[state]});nextReload();
