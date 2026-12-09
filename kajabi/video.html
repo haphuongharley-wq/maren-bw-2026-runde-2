@@ -617,7 +617,7 @@ function run(){ // runs once the page is parsed, so the native Kajabi sections b
   if(window.self===window.top)[].forEach.call(document.querySelectorAll('[data-nova-role="player-wrapper"]'),function(w){
     if(root.contains(w)||!(root.compareDocumentPosition(w)&4))return;
     var sec=w.closest('[data-section-id]')||w.closest('section');
-    if(!kv&&w.querySelector('.wistia_embed,iframe,video')){kv=w.closest('[id^="block-"]')||w;box.style.aspectRatio='auto';box.appendChild(kv);}
+    if(!kv&&w.querySelector('.wistia_embed,iframe,video')){kv=w.closest('[id^="block-"]')||w;kv.style.cssText+=';position:relative;inset:auto;height:auto;padding:0';box.style.aspectRatio='auto';box.appendChild(kv);}
     if(sec&&!sec.contains(root))sec.style.display='none';
   });
   var day={live:1,d1:1,d2:2}[state];
